@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Spott · painel administrativo</title>
+<meta name="theme-color" content="#0D1117">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/academia.css">
+<link rel="stylesheet" href="../css/painel.css">
+<link rel="stylesheet" href="../css/apresentacao.css">
+</head>
+<body class="painel">
+<div class="painel-app">
+  <header class="p-topo">
+    <a class="p-logo" href="../index.html" aria-label="Spott">spott<i class="p-ponto" aria-hidden="true"></i></a>
+    <span class="p-titulo">Painel administrativo</span>
+    <button class="botao pequeno contorno" type="button" id="ir-inicio" hidden>Início</button>
+    <button class="botao pequeno contorno" type="button" id="sair" hidden>Sair</button>
+  </header>
+
+  <!-- carregando -->
+  <section class="p-tela" id="tela-carregando"><p class="p-carregando">Carregando…</p></section>
+
+  <!-- login -->
+  <section class="p-tela p-cartao" id="tela-login" hidden>
+    <h1 id="l-titulo">Entrar no painel</h1>
+    <p class="p-sub" id="l-sub">Acesso exclusivo do dono do Spott.</p>
+    <form id="form-login" novalidate>
+      <label>E-mail<input type="email" id="l-email" autocomplete="username" required></label>
+      <label>Senha<input type="password" id="l-senha" autocomplete="current-password" required></label>
+      <p class="erro" id="l-erro" role="alert"></p>
+      <button class="botao principal grande" type="submit">Entrar</button>
+    </form>
+    <div class="p-links" id="l-links" hidden><button type="button" class="p-link" id="l-esqueci">Esqueci a senha</button></div>
+  </section>
+
+  <!-- painel administrativo: primeiro acesso, a academia cria a senha dela -->
+  <section class="p-tela p-cartao" id="tela-senha" hidden>
+    <h1>Crie a sua senha</h1>
+    <p class="p-sub">Este é o seu primeiro acesso. Troque a senha provisória que o Spott enviou por uma senha só sua.</p>
+    <form id="form-senha" novalidate>
+      <label>Senha nova<input type="password" id="s-nova" autocomplete="new-password" required></label>
+      <label>Repita a senha nova<input type="password" id="s-repete" autocomplete="new-password" required></label>
+      <ul class="p-regras" id="s-regras"><li data-regra="tamanho">Pelo menos 8 caracteres</li><li data-regra="letra">Uma letra</li><li data-regra="numero">Um número</li><li data-regra="igual">As duas iguais</li></ul>
+      <p class="erro" id="s-erro" role="alert"></p>
+      <button class="botao principal grande" type="submit">Criar a minha senha</button>
+    </form>
+  </section>
+
+  <!-- painel administrativo: o dono escolhe qual academia ver -->
+  <section class="p-tela" id="tela-escolher" hidden>
+    <h1>Modo dono</h1>
+    <p class="p-sub">Escolha a academia para ver o painel administrativo como ela vê. Você não precisa do e-mail nem da senha dela.</p>
+    <div class="p-opcoes" id="escolher-lista"></div>
+  </section>
+
+  <!-- painel administrativo: tela inicial da academia -->
+  <section class="p-tela" id="tela-academia" hidden>
+    <div class="p-modo-dono" id="a-dono" hidden><span><b>Modo dono.</b> Você está no painel administrativo desta academia. As alterações ficam registradas com o seu e-mail.</span>
+      <button type="button" class="botao contorno pequeno" id="a-outra">Trocar de academia</button><a class="botao contorno pequeno" href="../painel/">Painel de controle</a></div>
+    <h1 id="a-ola">Olá</h1>
+    <p class="p-sub" id="a-estado"></p>
+    <div class="p-opcoes">
+      <button type="button" class="p-opcao" id="a-editar"><b>Editar a minha página</b><span>Horários, feriados, planos, promoções, eventos e textos</span></button>
+      <a class="p-opcao" id="a-ver" href="#" target="_blank" rel="noopener"><b>Ver a minha página</b><span>Abre a página da academia em outra aba</span></a>
+      <button type="button" class="p-opcao" id="a-trocar"><b>Trocar a senha</b><span>Pede a senha atual antes</span></button>
+    </div>
+    <p class="p-aviso" id="a-aviso">Visual, fotos, logos e a ativação da página ficam com o Spott. Para mudar, fale com a gente.</p>
+  </section>
+
+  <!-- painel administrativo: trocar a senha -->
+  <section class="p-tela p-cartao" id="tela-trocar" hidden>
+    <h1>Trocar a senha</h1>
+    <p class="p-sub">Confirme a senha atual e escolha a nova.</p>
+    <form id="form-trocar" novalidate>
+      <label>Senha atual<input type="password" id="t-atual" autocomplete="current-password" required></label>
+      <label>Senha nova<input type="password" id="t-nova" autocomplete="new-password" required></label>
+      <label>Repita a senha nova<input type="password" id="t-repete" autocomplete="new-password" required></label>
+      <p class="erro" id="t-erro" role="alert"></p>
+      <div class="p-duas"><button class="botao contorno grande" type="button" id="t-cancelar">Cancelar</button><button class="botao principal grande" type="submit">Trocar a senha</button></div>
+    </form>
+  </section>
+
+  <!-- confirmar e-mail -->
+  <section class="p-tela p-cartao" id="tela-confirmar" hidden>
+    <h1>Confirme o seu e-mail</h1>
+    <p class="p-sub">Enviamos um link de confirmação para <b id="c-email"></b>. Abra o e-mail, toque no link e volte aqui.</p>
+    <p class="erro" id="c-erro" role="alert"></p>
+    <button class="botao principal grande" type="button" id="ja-confirmei">Já confirmei</button>
+    <div class="p-links"><button type="button" class="p-link" id="reenviar">Reenviar o e-mail</button></div>
+  </section>
+
+  <!-- tela inicial -->
+  <section class="p-tela" id="tela-inicio" hidden>
+    <h1>Olá, Luiz</h1>
+    <p class="p-sub">O que você quer fazer agora?</p>
+    <div class="p-opcoes">
+      <button type="button" class="p-opcao" id="op-academias"><b>Academias cadastradas</b><span id="op-resumo">Ver, editar, ativar e excluir</span></button>
+      <button type="button" class="p-opcao" id="op-nova"><b>Nova academia</b><span>Criar a página de uma academia nova</span></button>
+      <button type="button" class="p-opcao" id="op-cadastro"><b>Como é o cadastro</b><span>Apresentação animada para mostrar às academias</span></button>
+      <a class="p-opcao" href="../index.html" target="_blank" rel="noopener"><b>Ver o site do Spott</b><span>Abre a página inicial em outra aba</span></a>
+    </div>
+  </section>
+
+  <!-- apresentação: como é o cadastro de uma academia -->
+  <section class="p-tela" id="tela-cadastro" hidden>
+    <div class="p-barra">
+      <div><h1>Como é o cadastro no Spott</h1><p class="p-sub">Exemplo com uma academia fictícia, a Vértice Academia.</p></div>
+      <div class="cad-modos" role="group" aria-label="Forma de visualizar">
+        <button type="button" class="cad-modo" id="modo-celular" aria-pressed="true">No celular</button>
+        <button type="button" class="cad-modo" id="modo-apresentacao" aria-pressed="false">Apresentação</button>
+      </div>
+    </div>
+    <div class="cad" id="cad-celular-vista">
+      <div class="cad-celular" id="cad-celular" data-passo="1" aria-hidden="true">
+        <div class="cad-tela">
+          <div class="cad-topo"><span class="cad-logo com-logo"><img src="../img/vertice/emblema.jpg" alt=""></span><b>Vértice Academia</b><span class="cad-btn">Ver planos</span></div>
+          <div class="cad-heroi"><p class="cad-nome">Vértice Academia</p><p class="cad-slogan">Superando limites.</p><p class="cad-txt">Musculação e aulas coletivas no centro da cidade.</p></div>
+          <div class="cad-bloco cad-p2"><p class="cad-tit">Onde fica</p><div class="cad-card"><span>Rua das Flores, 120</span><div class="cad-hora"><i>Seg a Sex</i><b>6h às 22h</b></div><div class="cad-hora"><i>Sábado</i><b>8h às 13h</b></div><div class="cad-hora cad-feriado"><i>25/12 Natal</i><b>Fechada</b></div></div></div>
+          <div class="cad-bloco cad-p3"><p class="cad-tit">Modalidades</p><div class="cad-mods"><span>Musculação</span><span>Funcional</span><span>Spinning</span><span>Yoga</span><span>HIIT</span><span>Pilates</span></div></div>
+          <div class="cad-bloco cad-p4"><p class="cad-tit">Planos</p><div class="cad-planos"><div><i>Mensal</i><b>R$ 99<small>,90</small></b></div><div class="cad-destaque"><i>Trimestral</i><b>R$ 89<small>,90</small></b></div></div><div class="cad-promo">Promoção · Matrícula grátis</div></div>
+          <div class="cad-bloco cad-p5"><p class="cad-tit">Estrutura</p><div class="cad-fotos"><img src="../img/vertice/maquinas.jpg" alt=""><img src="../img/vertice/recepcao.jpg" alt=""><span class="cad-vaga">+ foto</span></div></div>
+        </div>
+        <div class="cad-pronto cad-p6"><b>No ar</b><span>vertice · link na bio do Instagram</span></div>
+      </div>
+      <ol class="cad-passos" id="cad-passos">
+        <li data-passo="1"><b>Identidade</b><span>Nome, frase, texto de apresentação, logo e cores da marca.</span></li>
+        <li data-passo="2"><b>Unidades e horários</b><span>Endereço, WhatsApp, horário de cada dia e feriados de cada unidade.</span></li>
+        <li data-passo="3"><b>Modalidades e aulas</b><span>O que cada unidade oferece e a grade das aulas coletivas.</span></li>
+        <li data-passo="4"><b>Planos e promoções</b><span>Preço de cada plano, o que está incluso e promoções com data.</span></li>
+        <li data-passo="5"><b>Fotos</b><span>De 6 a 10 fotos dos espaços, tiradas na horizontal e sem rostos.</span></li>
+        <li data-passo="6"><b>Página no ar</b><span>A academia confere a prévia e o link vai para a bio do Instagram.</span></li>
+      </ol>
+      <div class="cad-lado">
+        <div class="cad-acoes"><button class="botao contorno" type="button" id="cad-pausar">Pausar</button><button class="botao principal" type="button" id="cad-reiniciar">Recomeçar</button></div>
+        <p class="cad-nota" id="cad-nota"><span class="cad-nota-icones" id="cad-nota-icones"></span><span><b>Feita primeiro para o celular.</b> É por ele que o aluno chega, pelo link na bio do Instagram. A mesma página também se ajusta ao tablet e ao notebook, sem versão separada.</span></p>
+      </div>
+    </div>
+
+    <!-- modo apresentação: slides em 16:9 para notebook, TV ou projetor -->
+    <div class="ap" id="ap" hidden>
+      <div class="ap-in" id="ap-in">
+        <header class="ap-topo"><span class="ap-marca">spott<i></i></span><span class="ap-hora" id="ap-hora"></span></header>
+        <main class="ap-palco" id="ap-palco"><div class="ap-slide" id="ap-slide" aria-live="polite"></div></main>
+        <footer class="ap-base">
+          <span class="ap-conta" id="ap-conta">01 / 01</span>
+          <div class="ap-trilho"><div class="ap-barra" id="ap-barra"></div></div>
+          <div class="ap-ctrl">
+            <button type="button" id="ap-ant" aria-label="Anterior">‹</button>
+            <button type="button" id="ap-pausa">Pausar</button>
+            <button type="button" id="ap-prox" aria-label="Próximo">›</button>
+            <button type="button" id="ap-cheia">Tela cheia</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+    <p class="ap-dica" id="ap-dica" hidden>Setas do teclado trocam os slides, espaço pausa e F abre a tela cheia.</p>
+  </section>
+
+  <!-- painel -->
+  <section class="p-tela" id="tela-painel" hidden>
+    <div class="p-barra">
+      <div>
+        <h1>Academias</h1>
+        <p class="p-sub" id="resumo"></p>
+      </div>
+      <div class="p-barra-acoes">
+        <button class="botao contorno" type="button" id="importar" hidden>Importar exemplos</button>
+        <button class="botao principal" type="button" id="nova">Nova academia</button>
+      </div>
+    </div>
+    <p class="p-aviso" id="aviso-painel" role="status" hidden></p>
+    <div class="p-lista" id="lista"></div>
+  </section>
+
+  <!-- editor -->
+  <section class="p-tela" id="tela-editor" hidden>
+    <div class="p-barra">
+      <div>
+        <button type="button" class="p-link p-voltar" id="voltar-lista">Voltar para a lista</button>
+        <h1 id="e-titulo">Editar academia</h1>
+        <p class="p-sub" id="e-endereco"></p>
+      </div>
+    </div>
+    <div class="p-editor-grade">
+      <nav class="p-indice" id="e-indice" aria-label="Seções do editor"></nav>
+      <form id="form-editor" novalidate></form>
+    </div>
+  </section>
+</div>
+
+<!-- janelas -->
+<div class="p-janela" id="janela" hidden role="dialog" aria-modal="true" aria-labelledby="j-titulo">
+  <div class="p-janela-fundo" data-fechar-janela></div>
+  <div class="p-janela-caixa" id="janela-caixa"></div>
+</div>
+<p class="p-toast" id="toast" role="status" hidden></p>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="../js/icones.js"></script>
+<script src="../js/academias.js"></script>
+<script src="../js/firebase-config.js"></script>
+<script src="../js/spott-dados.js"></script>
+<script>window.SPOTT_MODO = "academia";</script>
+<script src="../js/painel.js"></script>
+<script src="../js/apresentacao.js"></script>
+</body>
+</html>

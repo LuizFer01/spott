@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spott · como é o cadastro da sua academia</title>
+<meta name="description" content="Apresentação do Spott: como uma academia monta a sua página, em 6 etapas, e os 4 perfis de página. Exemplo com a Vértice Academia, uma academia fictícia.">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/academia.css">
+<link rel="stylesheet" href="css/apresentacao.css">
+<style>
+  html, body { height: 100%; margin: 0; background: #050608; overflow: hidden; }
+  .ap-girar { display: none; }
+  @media (orientation: portrait) and (max-width: 700px) {
+    .ap-girar { display: block; position: fixed; z-index: 5; left: 50%; top: max(14px, env(safe-area-inset-top)); transform: translateX(-50%); margin: 0; padding: 8px 14px; border-radius: 99px;
+      background: rgba(240, 246, 252, .1); border: 1px solid #30363D; color: #C9D1D9; font: 600 13px var(--letra); white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+<p class="ap-girar">Gire o celular para assistir melhor</p>
+<div class="ap" id="ap" data-base="" data-modo="assistir" aria-label="Apresentação do Spott">
+  <div class="ap-in" id="ap-in">
+    <header class="ap-topo"><span class="ap-marca">spott<i></i></span><span class="ap-hora" id="ap-hora"></span></header>
+    <main class="ap-palco" id="ap-palco"><div class="ap-slide" id="ap-slide" aria-live="polite"></div></main>
+    <footer class="ap-base">
+      <span class="ap-conta" id="ap-conta">01 / 01</span>
+      <div class="ap-trilho"><div class="ap-barra" id="ap-barra"></div></div>
+      <div class="ap-ctrl">
+        <button type="button" id="ap-ant" aria-label="Anterior">‹</button>
+        <button type="button" id="ap-pausa">Pausar</button>
+        <button type="button" id="ap-prox" aria-label="Próximo">›</button>
+        <button type="button" id="ap-cheia">Tela cheia</button>
+        <a href="index.html" id="ap-voltar">Voltar ao Spott</a>
+      </div>
+    </footer>
+  </div>
+</div>
+<script src="js/icones.js"></script>
+<script src="js/apresentacao.js"></script>
+</body>
+</html>

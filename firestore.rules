@@ -1,0 +1,79 @@
+rules_version = '2';
+
+// Regras do Spott (versão 27). Não há e-mail nem senha neste arquivo.
+// - Dono do Spott: quem tem um documento em donos/{uid} (criado à mão no console do Firebase)
+//   e está com o e-mail confirmado. Cria, edita e exclui tudo.
+// - Academia: entra com o e-mail cadastrado em contas/{id}. Edita só a própria página e só o que é dela
+//   (horários, unidades, planos, promoções, eventos e textos). Não mexe em ativar, visual, fotos e logos.
+// - Páginas das academias ativas: qualquer pessoa lê (são públicas).
+// - Todo o resto: fechado.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function logado() {
+      return request.auth != null;
+    }
+    function dono() {
+      return logado()
+        && request.auth.token.email_verified == true
+        && exists(/databases/$(db)/documents/donos/$(request.auth.uid));
+    }
+    function conta(id) {
+      return get(/databases/$(db)/documents/contas/$(id)).data;
+    }
+    // a academia está liberada: o e-mail do login é o da conta, ela não está bloqueada
+    function daAcademia(id) {
+      return logado()
+        && exists(/databases/$(db)/documents/contas/$(id))
+        && conta(id).email == request.auth.token.email
+        && conta(id).get('bloqueada', false) == false;
+    }
+    // campos que só o dono muda (a academia pede a ele)
+    function camposDoDono() {
+      return ['ativa', 'nome', 'sigla', 'perfil', 'botaoTopo', 'cores', 'coresOriginais', 'logo', 'logoCompleta',
+              'capa', 'capaPosicao', 'capaBrilho', 'estrutura', 'moldura', 'fotoMoldura', 'faixa',
+              'grade', 'depoimentos', 'perguntas'];
+    }
+
+    // Quem é dono do Spott: cada um lê só o próprio documento; ninguém grava pelo site
+    match /donos/{uid} {
+      allow read: if logado() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Página de cada academia
+    match /academias/{id} {
+      allow read: if resource.data.ativa == true || dono() || daAcademia(id);
+      allow create, delete: if dono();
+      allow update: if dono()
+        || (daAcademia(id)
+            && conta(id).get('trocarSenha', false) == false
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(camposDoDono())
+            && request.resource.data.alteradoPor == request.auth.token.email);
+    }
+
+    // Acesso de cada academia (um e-mail por academia)
+    match /contas/{id} {
+      allow read: if dono() || (logado() && resource.data.email == request.auth.token.email);
+      allow create, delete: if dono();
+      // a academia só marca que trocou a senha e o último acesso; o resto é do dono
+      allow update: if dono()
+        || (logado()
+            && resource.data.email == request.auth.token.email
+            && resource.data.get('bloqueada', false) == false
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['trocarSenha', 'senhaTrocadaEm', 'ultimoAcesso'])
+            && request.resource.data.get('trocarSenha', false) == false);
+    }
+
+    // Textos e ajustes gerais do Spott
+    match /config/{doc} {
+      allow read: if true;
+      allow write: if dono();
+    }
+
+    // Qualquer outro caminho: ninguém lê nem grava
+    match /{caminho=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Academia · Spott</title>
+<meta name="description" content="Página de academia feita com Spott: unidades, horários, planos, aulas e aula experimental pelo WhatsApp.">
+<meta name="theme-color" content="#0D1117">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/academia.css">
+<link rel="stylesheet" href="../css/perfis.css">
+<script>
+/* chegando pela página do Spott: começa coberto pela cor da academia (a animação termina em js/toque.js) */
+try {
+  var chegada = JSON.parse(sessionStorage.getItem("spott-chegada") || "null");
+  if (chegada) {
+    sessionStorage.removeItem("spott-chegada");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("chegando");
+      document.documentElement.style.setProperty("--chegada-cor", chegada.cor);
+      document.documentElement.style.setProperty("--chegada-sigla", chegada.logo ? '""' : JSON.stringify(chegada.sigla));
+      if (chegada.logo) {
+        document.documentElement.style.setProperty("--chegada-logo", 'url("' + chegada.logo + '")');
+        document.documentElement.classList.add("com-logo");
+      }
+    }
+  }
+} catch (e) { /* sem armazenamento: abre sem animação */ }
+</script>
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="topo">
+    <a class="marca" href="#inicio" data-perfil aria-label="Sobre a academia" aria-haspopup="dialog"><span class="sigla" id="sigla"></span><span id="nome-topo"></span></a>
+    <button class="botao pequeno principal" type="button" id="botao-topo" data-ir="#planos">Ver planos</button>
+  </header>
+
+  <main>
+    <section class="heroi" id="inicio">
+      <p class="selo-demo" id="selo-demo" hidden>Academia fictícia · demonstração Spott</p>
+      <h1 id="nome"></h1>
+      <p class="slogan" id="slogan"></p>
+      <p class="texto" id="texto"></p>
+      <ul class="fatos" id="fatos"></ul>
+      <div class="acoes">
+        <button class="botao principal grande" type="button" data-acao="aula">Agendar aula experimental grátis</button>
+        <a class="botao contorno grande" href="#planos">Ver planos</a>
+      </div>
+    </section>
+
+    <section class="bloco" id="unidades">
+      <h2 id="titulo-unidades">Unidades</h2>
+      <div class="rolagem" id="rol-unidades">
+        <button class="seta esq" type="button" data-rolar="-1" aria-label="Ver unidades anteriores" hidden></button>
+        <div class="chips" id="chips-unidades" role="tablist" aria-label="Escolha a unidade"></div>
+        <button class="seta dir" type="button" data-rolar="1" aria-label="Ver mais unidades" hidden></button>
+      </div>
+      <article class="unidade" id="unidade" aria-live="polite"></article>
+    </section>
+
+    <section class="bloco" id="modalidades">
+      <h2>Modalidades</h2>
+      <div class="modalidades" id="lista-modalidades"></div>
+    </section>
+
+    <section class="bloco" id="horario">
+      <h2>Horário de treino</h2>
+      <p class="sub" id="sub-horario"></p>
+      <div class="hoje-card" id="hoje-card"></div>
+      <div class="escala-horas" id="escala-horas" aria-hidden="true"></div>
+      <ol class="semana" id="semana" aria-label="Horário de treino de cada dia"></ol>
+      <ul class="legenda" aria-hidden="true">
+        <li><i class="l-aberta"></i>Aberta</li>
+        <li><i class="l-hoje"></i>Hoje</li>
+        <li><i class="l-agora"></i>Agora</li>
+        <li><i class="l-fechada"></i>Fechada</li>
+      </ul>
+      <div class="nota-pico" id="nota-pico" hidden></div>
+    </section>
+
+    <section class="bloco" id="aulas">
+      <h2 id="titulo-aulas">Aulas coletivas</h2>
+      <p class="sub" id="sub-aulas"></p>
+      <div class="dias" id="dias" role="tablist" aria-label="Dia da semana"></div>
+      <ul class="grade" id="grade"></ul>
+    </section>
+
+    <section class="bloco" id="planos">
+      <h2>Planos</h2>
+      <p class="sub" id="sub-planos"></p>
+      <div class="planos" id="lista-planos"></div>
+      <p class="aviso" id="aviso-precos" hidden>Valores de exemplo.</p>
+    </section>
+
+    <section class="bloco" id="estrutura">
+      <h2>Estrutura</h2>
+      <div class="rolagem">
+        <button class="seta esq" type="button" data-rolar="-1" aria-label="Fotos anteriores" hidden></button>
+        <div class="fotos" id="fotos"></div>
+        <button class="seta dir" type="button" data-rolar="1" aria-label="Próximas fotos" hidden></button>
+      </div>
+      <p class="aviso" id="aviso-fotos" hidden>Imagens criadas para a demonstração. Na página real entram as fotos da própria academia.</p>
+    </section>
+
+    <section class="bloco" id="eventos" hidden>
+      <h2>Eventos</h2>
+      <p class="sub">Toque em um dia marcado para ver o que vai acontecer.</p>
+      <div class="calendario" id="calendario"></div>
+      <h3 class="eventos-titulo" id="eventos-titulo">Próximos eventos</h3>
+      <div class="eventos-lista" id="eventos-lista"></div>
+      <p class="aviso" id="aviso-eventos" hidden>Eventos de exemplo.</p>
+    </section>
+
+    <section class="bloco" id="depoimentos">
+      <h2>Quem treina aqui</h2>
+      <div class="depoimentos" id="lista-depoimentos"></div>
+      <p class="aviso" id="aviso-depoimentos" hidden>Depoimentos de exemplo. Na página real entram apenas depoimentos verdadeiros, autorizados pelos alunos.</p>
+    </section>
+
+    <section class="bloco" id="duvidas">
+      <h2>Perguntas frequentes</h2>
+      <div class="perguntas" id="perguntas"></div>
+    </section>
+    <section class="bloco redes" id="redes">
+      <h2 id="redes-titulo">Acompanhe</h2>
+      <p class="sub">Novidades, treinos e promoções no Instagram. Dúvidas, direto no WhatsApp.</p>
+      <div class="redes-lista">
+        <button type="button" class="rede rede-insta" id="rede-insta" data-acao="instagram"><span class="rede-icone" id="ic-rede-insta"></span><span class="rede-texto"><b>Instagram</b><small id="rede-insta-arroba"></small></span><span class="rede-ir">Seguir</span></button>
+        <button type="button" class="rede rede-wpp" data-acao="whatsapp"><span class="rede-icone" id="ic-rede-wpp"></span><span class="rede-texto"><b>WhatsApp</b><small id="rede-wpp-uni"></small></span><span class="rede-ir">Conversar</span></button>
+        <button type="button" class="rede rede-cam" id="rede-cam" data-acao="moldura"><span class="rede-icone" id="ic-rede-cam"></span><span class="rede-texto"><b>Foto com a moldura</b><small>Poste nos Stories</small></span><span class="rede-ir">Abrir câmera</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape-nome"><span class="sigla" id="sigla-rodape"></span><span id="nome-rodape"></span></p>
+    <a class="rodape-insta" id="insta" href="#" target="_blank" rel="noopener"></a>
+    <p class="rodape-linha"><span id="rodape-direitos"></span><span class="feito">Página criada com <a href="../"><b>spott</b></a></span></p>
+  </footer>
+
+  <nav class="barra-fixa" aria-label="Ações rápidas">
+    <button class="botao barra-wpp" type="button" data-acao="whatsapp"><span id="ic-wpp"></span>WhatsApp</button>
+    <button class="barra-cam" type="button" id="barra-cam" data-acao="moldura" aria-label="Tirar foto com a moldura da academia"><span class="barra-cam-roda" id="ic-barra-cam"></span><small>Foto</small></button>
+    <button class="botao contorno barra-insta" type="button" id="barra-insta" data-acao="instagram"><span id="ic-barra-insta"></span>Instagram</button>
+  </nav>
+</div>
+
+<div class="perfil" id="perfil" hidden role="dialog" aria-modal="true" aria-labelledby="perfil-nome">
+  <div class="perfil-fundo" data-perfil-fechar></div>
+  <div class="perfil-caixa">
+    <button class="perfil-x" type="button" data-perfil-fechar aria-label="Fechar"></button>
+    <div id="perfil-conteudo"></div>
+  </div>
+</div>
+
+<div class="visor" id="visor" hidden role="dialog" aria-modal="true" aria-label="Fotos da estrutura">
+  <div class="visor-topo"><span id="visor-conta"></span><button class="visor-x" type="button" data-visor-fechar aria-label="Fechar"></button></div>
+  <div class="visor-lista" id="visor-lista"></div>
+  <button class="visor-seta ant" type="button" data-visor="-1" aria-label="Foto anterior"></button>
+  <button class="visor-seta prox" type="button" data-visor="1" aria-label="Próxima foto"></button>
+</div>
+
+<div class="folha" id="folha" hidden>
+  <div class="folha-fundo" data-fechar></div>
+  <div class="folha-caixa" role="dialog" aria-modal="true" aria-labelledby="folha-titulo">
+    <button class="folha-x" type="button" data-fechar aria-label="Fechar"></button>
+    <div id="folha-conteudo"></div>
+  </div>
+</div>
+
+<script src="../js/toque.js"></script>
+<script>window.SPOTT_ACADEMIA = "vertice";</script>
+<script src="../js/icones.js"></script>
+<script src="../js/academias.js"></script>
+<script src="../js/firebase-config.js"></script>
+<script src="../js/spott-dados.js"></script>
+<script src="../js/moldura.js"></script>
+<script src="../js/academia.js"></script>
+</body>
+</html>
