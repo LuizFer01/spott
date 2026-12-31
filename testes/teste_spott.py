@@ -28,7 +28,7 @@ try:
         checar("plataforma: abre e mostra as três academias de exemplo, com foto", pg.locator(".demo").count() == 3 and pg.locator(".demo-foto img").count() == 3)
         checar("plataforma: ponto da marca preto com listras", pg.locator(".logo .ponto").count() >= 1 and "repeating-linear-gradient" in pg.evaluate("getComputedStyle(document.querySelector('.logo .ponto')).backgroundImage"))
         checar("plataforma: nome Spott na fonte de quadrinho", pg.evaluate("document.fonts.check('28px Bangers')") and "Bangers" in pg.evaluate("getComputedStyle(document.querySelector('.marca-grande')).fontFamily"))
-        checar("plataforma: botão principal branco com texto preto", pg.evaluate("getComputedStyle(document.querySelector('.heroi .botao.principal')).color") == "rgb(13, 17, 23)")
+        checar("plataforma: botão principal branco com texto preto", pg.evaluate("getComputedStyle(document.querySelector('.heroi .botao.principal')).color") == "rgb(0, 0, 0)")
         checar("plataforma: personal trainers aparece como Em breve, com cadeado", "Em breve" in pg.inner_text(".publico.breve") and pg.locator("#ic-cadeado svg").count() == 1)
         checar("plataforma: Para quem é vem logo depois dos exemplos", pg.evaluate("document.querySelector('#demos').nextElementSibling.querySelector('h2').textContent") == "Para quem é")
         pg.click('.final [data-acao="contato"]')
@@ -218,7 +218,7 @@ try:
         checar("promoções: vale a ligada que está dentro das datas", (pg.locator(".faixa-promo").count() == 0) if esperada is None else (esperada in pg.inner_text(".faixa-promo")))
         exc = {"2026-12-25": "Natal", "2026-12-31": "Véspera de Ano Novo", "2027-01-01": "Ano Novo"}
         prox = [d for d in exc if h <= d <= (hoje + datetime.timedelta(days=30)).isoformat()]
-        checar("datas especiais: cartões com o tipo e o motivo", pg.locator("#unidade .esp-item").count() == len(prox) and (not prox or "Feriado · " + exc[prox[0]] in pg.inner_text("#unidade .esp-item >> nth=0")))
+        checar("datas especiais: cartões com o tipo e o motivo", pg.locator("#unidade .esp-item").count() == len(prox) and (not prox or "Feriado | " + exc[prox[0]] in pg.inner_text("#unidade .esp-item >> nth=0")))
         seg = hoje - datetime.timedelta(days=hoje.weekday()); semana = [(seg + datetime.timedelta(days=i)).isoformat() for i in range(7)]
         na_semana = [d for d in exc if d in semana]
         checar("datas especiais: aviso no horário só quando a semana tem data especial", (pg.locator("#aviso-semana").count() == 1) == bool(na_semana))
