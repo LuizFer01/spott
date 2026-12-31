@@ -27,13 +27,13 @@
       "</div>",
     unidades:
       '<div class="ap-card">' +
-        '<p class="ap-card-tit">' + ic("mapa", 18) + "Unidade Centro · Rua das Flores, 120</p>" +
+        '<p class="ap-card-tit">' + ic("mapa", 18) + "Unidade Centro | Rua das Flores, 120</p>" +
         '<div class="ap-linhas">' +
           "<div><i>Segunda a sexta</i><b>6h às 22h</b></div>" +
           "<div><i>Sábado</i><b>8h às 13h</b></div>" +
           "<div><i>Domingo</i><b>Fechada</b></div>" +
-          '<div class="ap-esp"><i>25/12 · Natal</i><b>Fechada</b></div>' +
-          '<div class="ap-esp"><i>31/12 · Véspera de Ano Novo</i><b>6h às 12h</b></div>' +
+          '<div class="ap-esp"><i>25/12 | Natal</i><b>Fechada</b></div>' +
+          '<div class="ap-esp"><i>31/12 | Véspera de Ano Novo</i><b>6h às 12h</b></div>' +
         "</div>" +
         '<p class="ap-wpp">' + ic("whatsapp", 18) + "WhatsApp da recepção</p>" +
       "</div>",
@@ -51,7 +51,7 @@
           "<div><i>Mensal</i><b>R$ 99<small>,90</small></b><span>Musculação livre</span></div>" +
           '<div class="ap-dest"><em>Mais escolhido</em><i>Trimestral</i><b>R$ 89<small>,90</small></b><span>Tudo do mensal e aulas coletivas</span></div>' +
         "</div>" +
-        '<p class="ap-promo">' + ic("calendario", 18) + "<span><b>Matrícula grátis</b> · de 20/12 a 31/01</span></p>" +
+        '<p class="ap-promo">' + ic("calendario", 18) + "<span><b>Matrícula grátis</b> | de 20/12 a 31/01</span></p>" +
       "</div>",
     fotos:
       '<div class="ap-card"><div class="ap-fotos">' +
@@ -85,7 +85,7 @@
   /* ---------- slides: [html, segundos] ---------- */
   const slides = [];
   slides.push([
-    '<div class="ap-capa"><p class="ap-rotulo">Spott · páginas para academias</p>' +
+    '<div class="ap-capa"><p class="ap-rotulo">Spott | páginas para academias</p>' +
     '<h1 class="ap-h">Como é o cadastro da sua academia</h1>' +
     '<p class="ap-p">Do envio das informações à página no ar, em 6 etapas. O exemplo usa a Vértice Academia, uma academia fictícia.</p>' +
     '<div class="ap-fatos"><div><small>Etapas</small><strong>6</strong></div><div><small>Feita para</small><strong>Celular</strong></div>' +
@@ -105,7 +105,7 @@
         '<p class="ap-rotulo">Etapa ' + dois(i + 1) + " de 06</p><h1 class=\"ap-h ap-h-media\">" + e.t + "</h1>" +
         '<p class="ap-p">' + e.p + "</p>" +
         '<p class="ap-envia">O que a academia envia</p><ul class="ap-lista">' + e.l.map((x) => "<li>" + x + "</li>").join("") + "</ul>" +
-        '<p class="ap-prox">' + (prox ? "Depois: <b>Etapa " + dois(i + 2) + "</b> · " + prox.t : "Última etapa do cadastro") + "</p>" +
+        '<p class="ap-prox">' + (prox ? "Depois: <b>Etapa " + dois(i + 2) + "</b> | " + prox.t : "Última etapa do cadastro") + "</p>" +
       '</div><div class="ap-etapa-vis">' + e.v + "</div></div>", 12]);
   });
 
@@ -125,7 +125,7 @@
 
   // divulgação: o aluno tira foto com a moldura da academia e posta nos Stories
   slides.push([
-    '<div class="ap-etapa"><div class="ap-etapa-txt"><p class="ap-rotulo">Divulgação · foto com a moldura</p>' +
+    '<div class="ap-etapa"><div class="ap-etapa-txt"><p class="ap-rotulo">Divulgação | foto com a moldura</p>' +
     '<h1 class="ap-h ap-h-media">Cada aluno vira divulgação</h1>' +
     '<p class="ap-p">Na página da academia, o aluno abre a câmera, tira a foto com a moldura e posta nos Stories marcando o @.</p>' +
     '<ul class="ap-lista"><li>A câmera abre na própria página</li><li>Moldura com a logo, o nome e o @ da academia</li><li>Salva no celular ou compartilha direto no Instagram</li><li>A foto não sai do celular de quem tirou</li></ul></div>' +
@@ -140,11 +140,11 @@
     '<div class="ap-etapa-vis"><div class="ap-aparelhos">' +
       '<div class="ap-ap ap-note"><div class="ap-mini"></div><small>Notebook</small></div>' +
       '<div class="ap-ap ap-tab"><div class="ap-mini"></div><small>Tablet</small></div>' +
-      '<div class="ap-ap ap-cel"><div class="ap-mini"></div><small>Celular · foco</small></div>' +
+      '<div class="ap-ap ap-cel"><div class="ap-mini"></div><small>Celular | foco</small></div>' +
     "</div></div></div>", 11]);
 
   slides.push([
-    '<div class="ap-capa"><p class="ap-rotulo">Spott · páginas para academias</p>' +
+    '<div class="ap-capa"><p class="ap-rotulo">Spott | páginas para academias</p>' +
     '<h1 class="ap-h">Quer ver a sua academia aqui?</h1>' +
     '<p class="ap-p">Peça a lista do que enviar e montamos uma prévia com a cara da sua academia, sem compromisso.</p>' +
     '<p class="ap-assina">spott<i></i></p></div>', 10]);

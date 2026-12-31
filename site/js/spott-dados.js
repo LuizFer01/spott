@@ -1,5 +1,5 @@
 /* ============================================================
-   SPOTT · dados no banco (Firestore)
+   SPOTT | dados no banco (Firestore)
    - converte os dados da academia para o formato do Firestore e de volta
      (o Firestore não aceita lista dentro de lista, então a grade vira objetos)
    - lê uma academia pela API pública do Firestore (sem login, só as ativas)

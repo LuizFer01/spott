@@ -1,5 +1,5 @@
 /* ============================================================
-   SPOTT · resposta ao toque
+   SPOTT | resposta ao toque
    Onda que nasce no ponto do toque, vibração curta nas ações
    principais e transição entre a página do Spott e as academias.
    Quem ativou "reduzir movimento" no celular não vê as animações.

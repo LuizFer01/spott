@@ -1,5 +1,5 @@
 /* ============================================================
-   SPOTT · dados das academias
+   SPOTT | dados das academias
    Cada academia é um bloco deste arquivo. A página é a mesma para
    todas (academia.html): ela lê o bloco certo e se monta sozinha,
    com as cores, unidades, planos e aulas de cada academia.

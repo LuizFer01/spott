@@ -1,5 +1,5 @@
 /* ============================================================
-   SPOTT · painel de controle (dono) e painel administrativo (academias)
+   SPOTT | painel de controle (dono) e painel administrativo (academias)
    O mesmo código serve aos dois: painel/ é do dono, admin/ é das academias
    (window.SPOTT_MODO = "academia"). Login com Firebase Auth, dados no Firestore.
    Não há e-mail nem senha neste arquivo: o dono é reconhecido pelo documento
@@ -147,7 +147,7 @@
     if (pedida && academias[pedida]) { await abrirComoDono(pedida); return; }
     const ids = Object.keys(academias).sort((x, y) => (academias[x].nome || x).localeCompare(academias[y].nome || y));
     $("#escolher-lista").innerHTML = ids.length ? ids.map((id) => '<button type="button" class="p-opcao" data-ver-academia="' + esc(id) + '"><b>' + esc(academias[id].nome || id) + "</b><span>" +
-      (academias[id].ativa ? "Página no ar" : "Página fora do ar") + " · " + esc(id) + "</span></button>").join("") : '<p class="p-vazio">Nenhuma academia no banco ainda.</p>';
+      (academias[id].ativa ? "Página no ar" : "Página fora do ar") + " | " + esc(id) + "</span></button>").join("") : '<p class="p-vazio">Nenhuma academia no banco ainda.</p>';
     mostrar("escolher");
   }
   async function abrirComoDono(id) {
@@ -266,7 +266,7 @@
   function desenharLista() {
     const ids = Object.keys(academias).sort((x, y) => (academias[x].nome || x).localeCompare(academias[y].nome || y));
     const ativas = ids.filter((i) => academias[i].ativa).length;
-    $("#resumo").textContent = ids.length ? ids.length + (ids.length === 1 ? " academia" : " academias") + " · " + ativas + (ativas === 1 ? " ativa" : " ativas") : "Nenhuma academia ainda.";
+    $("#resumo").textContent = ids.length ? ids.length + (ids.length === 1 ? " academia" : " academias") + " | " + ativas + (ativas === 1 ? " ativa" : " ativas") : "Nenhuma academia ainda.";
     const faltam = Object.keys(SPOTT.academias || {}).filter((i) => !academias[i]);
     $("#importar").hidden = !faltam.length;
     $("#lista").innerHTML = ids.length ? ids.map((id) => {
@@ -274,7 +274,7 @@
       return '<article class="p-academia" data-id="' + esc(id) + '">' +
         '<div class="p-ac-topo"><span class="sigla" style="background:' + esc((A.cores && A.cores.principal) || "#2D6CB5") + '">' +
           (A.logo ? '<img src="../img/' + esc(id) + "/" + esc(A.logo) + '.jpg" alt="" onerror="this.remove()">' : "") + esc(A.sigla || "?") + "</span>" +
-        "<div><h2>" + esc(A.nome || id) + '</h2><p class="p-id">' + esc(id) + " · perfil " + esc(A.perfil || "classico") + "</p></div>" +
+        "<div><h2>" + esc(A.nome || id) + '</h2><p class="p-id">' + esc(id) + " | perfil " + esc(A.perfil || "classico") + "</p></div>" +
         '<label class="p-chave"><input type="checkbox" data-ativa' + (A.ativa ? " checked" : "") + '><span>' + (A.ativa ? "Ativa" : "Desativada") + "</span></label></div>" +
         blocoAcesso(id, A, email) +
         '<div class="p-ac-acoes"><button class="botao principal" type="button" data-editar>Editar</button>' +
@@ -543,8 +543,8 @@
     ev = ev || {};
     const data = dataDoEvento(ev), passou = data && data < hojeISO();
     return '<div class="p-evento' + (passou ? " passou" : "") + (aberto ? " aberto" : "") + '">' +
-      '<div class="p-ev-resumo"><div><b data-ev-titulo>' + esc(ev.titulo || "Evento novo") + '</b><span>' + dataBonita(data) + (ev.hora ? " · " + esc(ev.hora) : "") +
-        (passou ? ' · <em class="p-encerrado">Encerrado</em>' : "") + "</span></div>" +
+      '<div class="p-ev-resumo"><div><b data-ev-titulo>' + esc(ev.titulo || "Evento novo") + '</b><span>' + dataBonita(data) + (ev.hora ? " | " + esc(ev.hora) : "") +
+        (passou ? ' | <em class="p-encerrado">Encerrado</em>' : "") + "</span></div>" +
         '<button type="button" class="botao contorno pequeno" data-abrir-evento>' + (aberto ? "Fechar" : "Editar") + "</button>" +
         '<button type="button" class="botao p-perigo pequeno" data-tirar-evento>Excluir</button></div>' +
       '<div class="p-ev-campos">' + campo("Título", "", ev.titulo || "", 'data-ev="titulo"') +
@@ -635,8 +635,8 @@
   const porPessoa = (preco, n) => (n >= 2 && dinheiro(preco) ? (dinheiro(preco) / n).toFixed(2).replace(".", ",") : "");
   function resumoPlano(pl) {
     const n = Number(pl.grupo) || 0;
-    return '<b data-pl-titulo>' + esc(pl.nome || "Plano novo") + "</b><span data-pl-linha>" + (pl.preco ? "R$ " + esc(pl.preco) + "/mês" + (n >= 2 ? " para " + n + " pessoas · R$ " + porPessoa(pl.preco, n) + " cada" : "") : "sem preço") +
-      (pl.destaque ? ' · <em class="p-selo">Mais escolhido</em>' : "") + (n >= 2 ? ' · <em class="p-selo p-selo-grupo">Em grupo</em>' : "") + "</span>";
+    return '<b data-pl-titulo>' + esc(pl.nome || "Plano novo") + "</b><span data-pl-linha>" + (pl.preco ? "R$ " + esc(pl.preco) + "/mês" + (n >= 2 ? " para " + n + " pessoas | R$ " + porPessoa(pl.preco, n) + " cada" : "") : "sem preço") +
+      (pl.destaque ? ' | <em class="p-selo">Mais escolhido</em>' : "") + (n >= 2 ? ' | <em class="p-selo p-selo-grupo">Em grupo</em>' : "") + "</span>";
   }
   function linhaPlano(pl, aberto) {
     pl = pl || {};
@@ -669,7 +669,7 @@
   function blocoTabela(chave, planos, aberto) {
     const lista = planos || [];
     return '<details class="p-tabela" data-tab="' + esc(chave) + '"' + (aberto ? " open" : "") + '><summary><div><b>Tabela ' + esc(chave) + '</b><span><span data-tab-qtd>' + lista.length + (lista.length === 1 ? " plano" : " planos") +
-      '</span> · <span data-tab-uso></span></span></div><button type="button" class="botao p-perigo pequeno" data-tirar-tabela>Remover tabela</button></summary>' +
+      '</span> | <span data-tab-uso></span></span></div><button type="button" class="botao p-perigo pequeno" data-tirar-tabela>Remover tabela</button></summary>' +
       '<div class="p-tabela-corpo"><div class="p-planos-lista">' + lista.map((p) => linhaPlano(p)).join("") + "</div>" +
       '<button type="button" class="botao contorno pequeno" data-novo-plano>Novo plano</button></div></details>';
   }
@@ -691,7 +691,7 @@
   const periodo = (pr) => pr.inicio || pr.fim ? (pr.inicio ? dataBonita(pr.inicio) : "sem início") + " a " + (pr.fim ? dataBonita(pr.fim) : "sem fim") : "sem data";
   function resumoPromo(pr) {
     const [txt, cls] = situacaoPromo(pr);
-    return '<b>' + esc(pr.titulo || "Promoção nova") + "</b><span>" + periodo(pr) + ' · <em class="p-situacao ' + cls + '">' + txt + "</em></span>";
+    return '<b>' + esc(pr.titulo || "Promoção nova") + "</b><span>" + periodo(pr) + ' | <em class="p-situacao ' + cls + '">' + txt + "</em></span>";
   }
   function linhaPromo(pr, aberto) {
     pr = pr || { ativa: true };

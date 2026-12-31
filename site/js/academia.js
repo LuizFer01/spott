@@ -1,5 +1,5 @@
 /* ============================================================
-   SPOTT · página da academia
+   SPOTT | página da academia
    Uma página só para todas as academias: descobre qual academia
    mostrar (pelo endereço), aplica as cores dela e monta as seções.
    ============================================================ */
@@ -43,7 +43,7 @@ SPOTT.montar = function () {
   raiz.setProperty("--fundo2", fundos[1]);
   raiz.setProperty("--suave", fundos[2]);
   document.querySelector('meta[name="theme-color"]').setAttribute("content", fundos[0]);
-  document.title = A.nome + " · " + A.slogan;
+  document.title = A.nome + " | " + A.slogan;
   const LOGO = A.logo ? BASE + "img/" + id + "/" + A.logo + ".jpg" : "";
   ["#sigla", "#sigla-rodape"].forEach((s) => {
     if (LOGO) { $(s).innerHTML = '<img src="' + LOGO + '" alt="">'; $(s).classList.add("com-logo"); }
@@ -135,12 +135,12 @@ SPOTT.montar = function () {
   function situacao(u) {
     const agora = new Date(), m = agora.getHours() * 60 + agora.getMinutes();
     const hoje = horarioDe(u, agora);
-    if (abertoNo(hoje) && m >= min(hoje.abre) && m < min(hoje.fecha)) return { aberto: true, texto: "Aberta agora · fecha às " + hora(hoje.fecha) + (hoje.especial ? " (" + hoje.motivo + ")" : "") };
+    if (abertoNo(hoje) && m >= min(hoje.abre) && m < min(hoje.fecha)) return { aberto: true, texto: "Aberta agora | fecha às " + hora(hoje.fecha) + (hoje.especial ? " (" + hoje.motivo + ")" : "") };
     // próxima abertura
     for (let i = 0; i < 15; i++) {
       const dt = new Date(agora); dt.setDate(dt.getDate() + i);
       const h = horarioDe(u, dt);
-      if (abertoNo(h) && (i > 0 || m < min(h.abre))) return { aberto: false, texto: (hoje && hoje.fechado ? "Fechada hoje (" + hoje.motivo + ")" : "Fechada agora") + " · abre " + (i === 0 ? "hoje" : i === 1 ? "amanhã" : DIAS_LONGOS[dt.getDay()]) + " às " + hora(h.abre) };
+      if (abertoNo(h) && (i > 0 || m < min(h.abre))) return { aberto: false, texto: (hoje && hoje.fechado ? "Fechada hoje (" + hoje.motivo + ")" : "Fechada agora") + " | abre " + (i === 0 ? "hoje" : i === 1 ? "amanhã" : DIAS_LONGOS[dt.getDay()]) + " às " + hora(h.abre) };
     }
     return { aberto: false, texto: "Fechada agora" };
   }
@@ -183,7 +183,7 @@ SPOTT.montar = function () {
           '<ul class="datas-especiais">' + proximasEspeciais(uni).map((x) => {
             const tp = tipoMotivo(x.motivo);
             return '<li class="esp-item ' + tp.cls + (x.fechado ? " fechado" : " horario") + '"><span class="esp-icone">' + SPOTT.icone(tp.icone, 18) + "</span>" +
-              "<span class=\"esp-txt\"><b>" + diaData(x.data) + "</b><small>" + tp.nome + " · " + esc(x.motivo || "Dia especial") + "</small></span>" +
+              "<span class=\"esp-txt\"><b>" + diaData(x.data) + "</b><small>" + tp.nome + " | " + esc(x.motivo || "Dia especial") + "</small></span>" +
               '<em class="esp-estado">' + (x.fechado ? "Fechada" : hora(x.abre) + " às " + hora(x.fecha)) + "</em></li>";
           }).join("") + "</ul>" : "") + "</div>" +
       '<div class="unidade-acoes">' +
@@ -215,7 +215,7 @@ SPOTT.montar = function () {
       const g = (A.grade && A.grade[uni.id]) || {};
       const linhas = [1, 2, 3, 4, 5, 6, 0].map((d) => {
         const hs = (g[d] || []).filter(([, n]) => AULAS_DA[m].test(n)).map(([h]) => hora(h));
-        return hs.length ? "<li><span>" + DIAS_NOMES[d] + "</span><b>" + hs.join(" · ") + "</b></li>" : "";
+        return hs.length ? "<li><span>" + DIAS_NOMES[d] + "</span><b>" + hs.join(" | ") + "</b></li>" : "";
       }).join("");
       quando = linhas ? "<p>Aulas" + (varias ? " na unidade " + esc(uni.nome) : "") + ":</p><ul class='lista-horas'>" + linhas + "</ul>"
         : "<p>Sem turmas desta aula" + (varias ? " na unidade " + esc(uni.nome) : "") + " nesta semana. Fale com a academia para saber das próximas.</p>";
@@ -244,11 +244,11 @@ SPOTT.montar = function () {
     let estado = "Fechada hoje", aberto = false;
     if (hoje) {
       if (m < min(hoje.abre)) estado = "Abre em " + duracao(min(hoje.abre) - m);
-      else if (m < min(hoje.fecha)) { aberto = true; estado = "Aberta agora · fecha em " + duracao(min(hoje.fecha) - m); }
-      else estado = "Já fechou hoje · " + situacao(uni).texto.replace("Fechada agora · ", "");
+      else if (m < min(hoje.fecha)) { aberto = true; estado = "Aberta agora | fecha em " + duracao(min(hoje.fecha) - m); }
+      else estado = "Já fechou hoje | " + situacao(uni).texto.replace("Fechada agora | ", "");
     }
     $("#hoje-card").innerHTML =
-      '<p class="hoje-rotulo">Hoje · ' + DIAS_LONGOS[d] + (especialHoje && (especialHoje.fechado || especialHoje.especial) ? " · " + esc(especialHoje.motivo) : "") + "</p>" +
+      '<p class="hoje-rotulo">Hoje | ' + DIAS_LONGOS[d] + (especialHoje && (especialHoje.fechado || especialHoje.especial) ? " | " + esc(especialHoje.motivo) : "") + "</p>" +
       '<p class="hoje-faixa">' + (hoje ? faixa(hoje) : "Fechada") + "</p>" +
       '<p class="situacao ' + (aberto ? "aberta" : "fechada") + '"><i></i>' + esc(estado) + "</p>";
 
@@ -270,7 +270,7 @@ SPOTT.montar = function () {
       const ehHoje = dia === d;
       let barra;
       if (!h) barra = esp
-        ? '<div class="trilho fechado fechado-especial"><span class="fechado-txt">' + SPOTT.icone(tipoMotivo(esp.motivo).icone, 14) + "Fechada · " + esc(esp.motivo) + " (" + String(data.getDate()).padStart(2, "0") + "/" + String(data.getMonth() + 1).padStart(2, "0") + ")</span></div>"
+        ? '<div class="trilho fechado fechado-especial"><span class="fechado-txt">' + SPOTT.icone(tipoMotivo(esp.motivo).icone, 14) + "Fechada | " + esc(esp.motivo) + " (" + String(data.getDate()).padStart(2, "0") + "/" + String(data.getMonth() + 1).padStart(2, "0") + ")</span></div>"
         : '<div class="trilho fechado"><span class="fechado-txt">Fechada</span></div>';
       else {
         const a = pos(min(h.abre)), largura = pos(min(h.fecha)) - a;
@@ -326,7 +326,7 @@ SPOTT.montar = function () {
       return '<article class="plano' + (p.destaque ? " destaque" : "") + (grupo ? " em-grupo" : "") + '">' +
       (p.destaque ? '<p class="tag">Mais escolhido</p>' : "") +
       "<h3>" + esc(p.nome) + "</h3>" +
-      (grupo ? '<p class="grupo-selo">' + SPOTT.icone("pessoas", 16) + "Plano em grupo · " + grupo + " pessoas</p>" : "") +
+      (grupo ? '<p class="grupo-selo">' + SPOTT.icone("pessoas", 16) + "Plano em grupo | " + grupo + " pessoas</p>" : "") +
       '<p class="preco"><small class="moeda">R$</small><b>' + esc(p.preco.split(",")[0]) + '</b><small class="centavos">,' + esc(p.preco.split(",")[1] || "00") + '</small><small class="mes">/mês' + (grupo ? " para o grupo" : "") + "</small></p>" +
       (grupo ? '<p class="por-pessoa">Sai <b>R$ ' + esc(porPessoa) + "</b> por pessoa</p>" : "") +
       '<p class="obs">' + esc(p.obs) + "</p>" +
@@ -355,7 +355,7 @@ SPOTT.montar = function () {
     if (img.complete && !img.naturalWidth && img.src) tentar();
   });
   $("#lista-depoimentos").innerHTML = A.depoimentos.map((d) =>
-    '<blockquote class="depoimento">' + SPOTT.icone("aspas", 22) + "<p>" + esc(d.texto) + "</p><footer><b>" + esc(d.nome) + "</b> · " + esc(d.unidade) +
+    '<blockquote class="depoimento">' + SPOTT.icone("aspas", 22) + "<p>" + esc(d.texto) + "</p><footer><b>" + esc(d.nome) + "</b> | " + esc(d.unidade) +
     (SPOTT.demo ? ' <span class="exemplo">exemplo</span>' : "") + "</footer></blockquote>").join("");
   $("#perguntas").innerHTML = A.perguntas.map(([p, r]) => "<details><summary>" + esc(p) + "</summary><p>" + esc(r) + "</p></details>").join("");
 
@@ -393,7 +393,7 @@ SPOTT.montar = function () {
       '<article class="evento"><div class="evento-lado"><div class="evento-data"><b>' + e.dia.getDate() + "</b><span>" + MESES[e.dia.getMonth()].slice(0, 3) + "</span></div>" +
       (LOGO ? '<img class="evento-logo" src="' + LOGO + '" alt="' + esc(A.nome) + '">' : "") + "</div>" +
       '<div class="evento-info"><h4>' + esc(e.titulo) + "</h4>" +
-      '<p class="evento-quando">' + DIAS_NOMES[e.dia.getDay()] + (e.hora ? " · " + hora(e.hora) : "") + (e.unidade ? " · " + esc(e.unidade) : "") + "</p>" +
+      '<p class="evento-quando">' + DIAS_NOMES[e.dia.getDay()] + (e.hora ? " | " + hora(e.hora) : "") + (e.unidade ? " | " + esc(e.unidade) : "") + "</p>" +
       (e.texto ? '<p class="evento-texto">' + esc(e.texto) + "</p>" : "") +
       '<button class="botao" type="button" data-acao="evento" data-evento="' + esc(e.titulo) + '" data-quando="' + e.dia.getDate() + " de " + MESES[e.dia.getMonth()] + '">Quero participar</button></div></article>').join("");
   }
@@ -405,7 +405,7 @@ SPOTT.montar = function () {
     const evento = prox
       ? '<div class="perfil-evento"><p class="perfil-evento-rotulo">' + SPOTT.icone("calendario", 14) + "Próximo evento</p>" +
         '<div class="perfil-evento-corpo"><div class="evento-data"><b>' + prox.dia.getDate() + "</b><span>" + MESES[prox.dia.getMonth()].slice(0, 3) + "</span></div>" +
-        "<div><h3>" + esc(prox.titulo) + "</h3><p class=\"evento-quando\">" + DIAS_NOMES[prox.dia.getDay()] + (prox.hora ? " · " + hora(prox.hora) : "") + (prox.unidade ? " · " + esc(prox.unidade) : "") + "</p>" +
+        "<div><h3>" + esc(prox.titulo) + "</h3><p class=\"evento-quando\">" + DIAS_NOMES[prox.dia.getDay()] + (prox.hora ? " | " + hora(prox.hora) : "") + (prox.unidade ? " | " + esc(prox.unidade) : "") + "</p>" +
         (prox.texto ? '<p class="perfil-evento-texto">' + esc(prox.texto) + "</p>" : "") + "</div></div>" +
         '<div class="perfil-acoes"><button class="botao" type="button" data-perfil-eventos>Ver eventos</button>' +
         '<button class="botao perfil-participar" type="button" data-acao="evento" data-evento="' + esc(prox.titulo) + '" data-quando="' + prox.dia.getDate() + " de " + MESES[prox.dia.getMonth()] + '">Quero participar</button></div></div>'
