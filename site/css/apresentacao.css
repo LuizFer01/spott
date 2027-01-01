@@ -167,7 +167,7 @@
 .ap-perfis-txt { text-align: center; }
 .ap-perfis-txt .ap-h, .ap-perfis-txt .ap-p { margin-left: auto; margin-right: auto; }
 .ap-perfis-txt .ap-p { margin-top: calc(var(--u) * 1.2); font-size: calc(var(--u) * 1.75); }
-.ap-perfis { --alto: calc(var(--u) * 23); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--u) * 2.4); margin: calc(var(--u) * 2.6) auto 0; max-width: calc(var(--u) * 80); }
+.ap-perfis { --alto: calc(var(--u) * 23); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: calc(var(--u) * 2.2); margin: calc(var(--u) * 2.6) auto 0; max-width: calc(var(--u) * 96); }
 .ap-perfis figure { margin: 0; display: grid; justify-items: center; gap: calc(var(--u) * 1.2); animation: ap-entra .6s ease both; animation-delay: calc(var(--i) * .15s + .25s); }
 .ap-tel { width: calc(var(--alto) * .462); height: var(--alto); padding: calc(var(--u) * .45); border-radius: calc(var(--u) * 1.8); background: #000; border: 1px solid #30363D; box-shadow: 0 calc(var(--u) * 1.4) calc(var(--u) * 4) rgba(0, 0, 0, .55); overflow: hidden; }
 .ap-tel img { display: block; width: 100%; height: auto; border-radius: calc(var(--u) * 1.35); animation: ap-rola 7s ease-in-out 1.4s infinite alternate; }
