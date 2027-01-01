@@ -142,3 +142,19 @@ Lista do que cada academia poderá editar sozinha no futuro painel. Tudo isto j�
 - Login de cada academia e quem pode editar
 - Onde ficam os dados (por exemplo, Firebase, como no WorkTech)
 - Envio de fotos pelo próprio painel
+
+
+## Versão 29: recursos extras
+
+No editor, a seção **Recursos extras** liga ou desliga cada recurso. Desligado, ele some da página sem perder o que foi escrito. A academia também pode editar.
+
+- **Professores:** um por linha, no formato Nome | O que ensina. Aparece com as iniciais num quadradinho.
+- **Sua primeira aula:** frase de abertura e itens do que levar e do que esperar, com o botão da aula experimental.
+- **Comodidades e benefícios:** estacionamento, vestiário, ar condicionado, acessibilidade e outros, mais os selos Wellhub e TotalPass.
+- **Nota no Google:** nota, número de avaliações e link da página no Google, logo abaixo dos destaques da abertura.
+- **A academia em números:** até 4 números verdadeiros.
+- **Diária para visitantes:** preço e botão que abre o WhatsApp da unidade.
+- **Movimento ao longo do dia (opcional):** como a academia costuma ficar das 5h às 23h, em quatro níveis. Aparece no horário de treino, com a hora atual marcada.
+- **Turmas por público e nível:** etiquetas nas aulas da grade (Kids, Iniciante, Avançado...) e, se marcado, um filtro acima da grade.
+
+Nas academias de exemplo, esses dados são de exemplo e aparecem marcados assim na página.
