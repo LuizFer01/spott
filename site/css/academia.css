@@ -98,7 +98,8 @@ button, input, select { font: inherit; }
 .dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 12px; }
 .dias button { padding: 0; min-height: 48px; border-radius: 6px; display: grid; place-items: center; align-content: center; font-size: 13.5px; }
 .dias button small { font-size: 10px; font-weight: 600; opacity: .8; line-height: 1; }
-.dias button.vazio:not([aria-selected="true"]) { opacity: .45; }
+.dias button[aria-selected="true"] small { opacity: 1; }
+.dias button.vazio:not([aria-selected="true"]) { opacity: .72; }
 .grade { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .grade { border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden; gap: 0 !important; }
 .grade li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--fundo2); border-top: 1px solid var(--linha); }
@@ -712,3 +713,84 @@ html.chegando.com-logo .heroi > :nth-child(n+5) { animation-delay: .94s; }
 /* a prévia e a foto pronta ficam sempre dentro do espaço do meio, sem cobrir os botões */
 .cam-palco { position: relative; overflow: hidden; margin: 0 12px; padding: 0; }
 .cam-palco canvas, .cam-foto { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; aspect-ratio: auto; transform: none; object-fit: contain; border-radius: 0; background: transparent; }
+
+/* =========================================================
+   recursos extras (versão 29): cada um liga ou desliga no painel
+   pensados primeiro para o celular
+   ========================================================= */
+.ex-exemplo { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--linha); border-radius: var(--raio); font-size: 11px; font-weight: 600; color: var(--texto2); vertical-align: 1px; }
+/* nota no Google, logo abaixo dos destaques da abertura */
+.nota-google { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 8px 12px; border: 1px solid var(--linha); border-radius: var(--raio);
+  background: var(--fundo2); color: var(--texto); font: 500 14px var(--letra); text-decoration: none; cursor: pointer; text-align: left; }
+.nota-google b { font-size: 17px; }
+.nota-google > span:not(.ex-exemplo):not(.nota-estrelas) { color: var(--texto2); }
+.nota-estrelas { color: #F2C14E; font-size: 16px; line-height: 1; }
+p.nota-google { cursor: default; }
+/* comodidades e benefícios */
+.comodidades { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.comodidades li { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--fundo2); font-size: 14px; font-weight: 600; line-height: 1.3; }
+.comodidades li::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--suave); }
+.beneficios { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.beneficios p { margin: 0; width: 100%; font-size: 13px; font-weight: 600; color: var(--texto2); }
+.beneficio { padding: 6px 12px; border-radius: var(--raio); font-weight: 800; font-size: 14px; color: #fff; }
+.b-wellhub { background: #D8204A; }
+.b-totalpass { background: #0F6E3F; }
+.beneficios small { width: 100%; color: var(--texto2); font-size: 13px; }
+/* a academia em números */
+.numeros { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.numeros li { display: grid; gap: 2px; padding: 14px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--fundo2); }
+.numeros b { font: 800 30px / 1 var(--titulo, var(--letra)); color: var(--suave); font-variant-numeric: tabular-nums; }
+.numeros span { color: var(--texto2); font-size: 13.5px; line-height: 1.35; }
+/* sua primeira aula */
+.primeira { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; counter-reset: pa; }
+.primeira li { counter-increment: pa; display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: start; padding: 12px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--fundo2); font-size: 15px; line-height: 1.45; }
+.primeira li::before { content: counter(pa); display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--raio); background: var(--cor); color: #fff; font-weight: 800; font-size: 14px; }
+/* professores */
+.professores { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.professores li { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--fundo2); }
+.prof-sigla { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--raio); background: var(--cor); color: #fff; font-weight: 800; font-size: 17px; }
+.professores b { display: block; font-size: 16px; }
+.professores small { display: block; color: var(--texto2); font-size: 13.5px; line-height: 1.35; }
+/* diária, depois dos planos */
+.diaria { display: grid; gap: 12px; margin-top: 14px; padding: 16px; border: 1px dashed var(--linha); border-radius: var(--raio); }
+.diaria > div { display: grid; gap: 2px; }
+.diaria-rotulo { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--texto2); }
+.diaria b { font-size: 26px; }
+.diaria span { color: var(--texto2); font-size: 14px; line-height: 1.45; }
+.diaria .botao { width: 100%; }
+/* movimento ao longo do dia: colunas baixas, a hora atual marcada */
+.lotacao { margin-top: 14px; padding: 14px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--fundo2); }
+.lotacao-titulo { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--texto2); }
+.lotacao-barras { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; align-items: end; height: 92px; }
+.lotacao-barras li { display: grid; grid-template-rows: 1fr auto; height: 100%; gap: 4px; min-width: 0; }
+.lotacao-barras i { align-self: end; height: calc(10% + var(--n) * 30%); background: color-mix(in srgb, var(--cor) 45%, var(--fundo2)); }
+.lotacao-barras .lot-3 i { background: var(--cor); }
+.lotacao-barras .lot-0 i { height: 6%; background: var(--linha); }
+.lotacao-barras span { font-size: 10.5px; color: var(--texto2); text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; justify-self: center; visibility: hidden; }
+.lotacao-barras li:nth-child(3n+1) span { visibility: visible; }
+.lotacao-barras .lot-agora i { outline: 2px solid var(--texto); outline-offset: 1px; }
+.lotacao-barras .lot-agora span { visibility: visible; color: var(--texto); font-weight: 800; }
+.lotacao-legenda { list-style: none; display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 0; padding: 0; font-size: 12.5px; color: var(--texto2); }
+.lotacao-legenda li { display: flex; align-items: center; gap: 6px; }
+.lotacao-legenda i { width: 10px; height: 10px; background: color-mix(in srgb, var(--cor) 45%, var(--fundo2)); }
+.lotacao-legenda i.lot-3 { background: var(--cor); }
+.lotacao .aviso { margin-top: 8px; }
+/* turmas: etiquetas na aula e filtro acima da grade */
+.filtro-aulas { margin: 10px 0 0; flex-wrap: wrap; overflow: visible; padding: 0; }
+.grade .etiquetas { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.grade .etiquetas em { font-style: normal; padding: 1px 7px; border: 1px solid var(--linha); border-radius: var(--raio); font-size: 11.5px; font-weight: 600; color: var(--texto2); }
+.grade li > span { display: flex; flex-direction: column; }
+@media (min-width: 700px) {
+  .comodidades { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .numeros { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .professores { grid-template-columns: 1fr 1fr; }
+  .diaria { grid-template-columns: 1fr auto; align-items: center; }
+  .diaria .botao { width: auto; }
+  .lotacao-barras span { font-size: 11px; }
+  .lotacao-barras li:nth-child(odd) span { visibility: visible; }
+}
+@media (min-width: 1000px) {
+  .professores { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .primeira { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #primeira-aula .botao.grande { width: auto; padding: 0 28px; }
+}

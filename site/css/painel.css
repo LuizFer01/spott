@@ -375,3 +375,12 @@ body.painel {
 .p-caminho > .botao { justify-self: start; }
 .p-janela-caixa { max-height: 90vh; overflow-y: auto; }
 .p-janela-caixa { max-width: 540px; }
+/* recursos extras (versão 29) */
+.p-extra { display: grid; gap: 8px; padding: 14px 0; border-top: 1px solid var(--linha); }
+.p-extra:first-of-type { border-top: 0; }
+.p-extra .p-dica { margin: 0; }
+.p-marcas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.p-lotacao { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+.p-lotacao label { display: grid !important; grid-template-columns: 40px 1fr; align-items: center; gap: 8px !important; font-weight: 600; }
+.p-lotacao select { min-height: 40px; }
+@media (min-width: 700px) { .p-marcas { grid-template-columns: repeat(3, minmax(0, 1fr)); } .p-lotacao { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

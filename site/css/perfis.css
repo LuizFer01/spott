@@ -528,3 +528,31 @@ html.perfil-mosaico { --texto: #15171A; --texto2: #545B64; --linha: #D5D9DE; --v
   .perfil-mosaico .bloco > h2, .perfil-mosaico .bloco > .sub { text-align: left; }
   .perfil-mosaico .rodape { margin: 0 var(--borda) 12px; }
 }
+/* Pôster: no horário de treino a cor da academia é o fundo, então as faixas ficam brancas sobre trilhos escuros */
+.perfil-poster .trilho { background: rgba(0, 0, 0, .34); }
+.perfil-poster .faixa { background: #FFFFFF; color: #000; }
+.perfil-poster .semana li.hoje .faixa { background: #000; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+.perfil-poster .semana li.especial .faixa { background: #E3B341; color: #000; }
+.perfil-poster .legenda i.l-aberta { background: #FFFFFF; }
+.perfil-poster .legenda i.l-hoje { background: #000; box-shadow: inset 0 0 0 1px #fff; }
+.perfil-poster .legenda i.l-fechada { border-color: rgba(255, 255, 255, .7); }
+.perfil-poster .agora, .perfil-poster .agora b, .perfil-poster .legenda i.l-agora { background: #000; }
+.perfil-poster .escala-horas, .perfil-poster .dia-nome { color: #fff; }
+.perfil-poster .aviso-semana { background: #0A0A0A; border-color: #000; box-shadow: 6px 6px 0 rgba(0, 0, 0, .55); }
+/* Pôster: selo e frase da abertura só do tamanho do texto, sem faixa esticada */
+.perfil-poster .heroi .selo-demo, .perfil-poster .heroi .slogan { align-self: flex-start; width: fit-content; max-width: 100%; }
+/* leitura (versão 29): textos secundários inteiros em branco no Pôster, datas especiais em quadro preto */
+html.perfil-poster { --texto2: #FFFFFF; }
+.perfil-poster .esp-item { background: #000; border-color: #E3B341; }
+.perfil-poster .esp-titulo, .perfil-poster .esp-estado { color: #F2C14E; }
+.perfil-poster .esp-titulo { border-top-color: rgba(255, 255, 255, .25); }
+.perfil-poster .fechado-txt { color: #FFFFFF; }
+.perfil-poster .trilho.fechado-especial .fechado-txt { color: #F2C14E; }
+.perfil-mosaico .semana li.especial .faixa { background: #8A5A00; }
+.perfil-grafite .plano.destaque .economia { color: #FFFFFF; background: rgba(0, 0, 0, .3); }
+.semana li.especial .faixa, .semana li.especial .faixa small { color: #1A1200; }
+.perfil-mosaico .semana li.especial .faixa, .perfil-mosaico .semana li.especial .faixa small { color: #FFFFFF; }
+.perfil-poster .esp-titulo { color: #FFFFFF; }
+.perfil-poster .sub, .perfil-poster .bloco > .sub { color: #FFFFFF; }
+.perfil-grafite .dias button.vazio:not([aria-selected="true"]) { opacity: .85; }
+.perfil-leve .semana li.especial .faixa { background: #C98A1A; }
