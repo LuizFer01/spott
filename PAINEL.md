@@ -95,10 +95,12 @@ Lista do que cada academia poderá editar sozinha no futuro painel. Tudo isto j�
 
 - Perfil da página com 4 opções, bem diferentes entre si (não só na cor):
   - **Clássico (escuro):** nas cores da academia, foto desfocada ao fundo da abertura.
-  - **Impacto (escuro intenso):** foto em tela cheia, nome em letras altas (Oswald), faixa correndo com as modalidades, seções numeradas e modalidades em lista.
+  - **Pôster (na cor da academia):** a página inteira na cor principal, foto da abertura em duas cores, nome em letras altas (Oswald), quadros pretos com sombra chapada, faixa correndo, seções numeradas e modalidades em lista.
+  - **Mosaico (claro, em quadros):** fundo cinza claro, cada seção num quadro branco, letra forte e apertada, cantos retos; no computador as seções ficam lado a lado em tamanhos diferentes.
+  - O Impacto saiu. Quem tinha ele salvo abre no Pôster.
   - **Leve (branco):** fundo branco, títulos com serifa (Fraunces), foto em cartão arredondado e modalidades em etiquetas.
   - **Grafite (cinza):** fonte Space Grotesk, cantos retos, foto emoldurada com legenda e, no computador, cada seção em duas colunas (título à esquerda, conteúdo à direita).
-- Importar exemplos traz a Forja (Clássico), o Ritmo (Leve) e a Vértice (Impacto).
+- Importar exemplos traz a Forja (Clássico), o Ritmo (Leve) e a Vértice (Pôster).
 - Painel mais largo no computador (até 1440 px), no mesmo padrão do site. O futuro painel administrativo de cada academia segue o mesmo padrão.
 - Apresentação: a logo da academia entra no lugar de "Sua logo aqui", as fotos mostram vagas em branco e há um slide com os 4 perfis. A mesma apresentação, só para assistir, fica em `apresentacao.html`, ligada na página do Spott.
 
@@ -107,7 +109,7 @@ Lista do que cada academia poderá editar sozinha no futuro painel. Tudo isto j�
 - **Planos e preços:** cada tabela abre e fecha como as unidades. Cada plano aparece numa linha (nome, preço e selos) com Editar e Excluir; Novo plano já abre os campos.
 - **Plano em grupo:** em Tipo de plano, escolha Em grupo e informe o número de pessoas (2 a 20). O preço é do grupo todo. O painel e a página mostram quanto sai por pessoa, e o botão da página vira "Quero para o meu grupo". O futuro painel administrativo de cada academia segue o mesmo formato.
 - **Promoções:** lista como a dos eventos, com a situação de cada uma: No ar agora, Agendada, Encerrada ou Desligada. Fica no ar a primeira promoção ligada que está dentro das datas.
-- **Faixa correndo com as modalidades:** liga e desliga no Visual, com prévia no próprio painel. Funciona em todos os perfis (sem escolha salva, aparece só no Impacto).
+- **Faixa correndo com as modalidades:** liga e desliga no Visual, com prévia no próprio painel. Funciona em todos os perfis (sem escolha salva, aparece só no Pôster).
 - **Foto com a moldura:** liga e desliga no Visual. A moldura automática usa a logo, o nome, as cores e o Instagram da academia. Se a academia tiver uma moldura própria, informe o nome do arquivo PNG (com transparência de verdade, 1080 x 1920).
 - **Datas especiais:** nada muda no cadastro. A página mostra o tipo (Feriado, Manutenção ou Aviso), deduzido do motivo escrito, com destaque na semana, no cartão da unidade e num aviso quando a semana tem data diferente. Escreva motivos claros: "Natal", "Manutenção do ar condicionado".
 - O painel tem paleta própria em preto, branco e cinza, separada das cores do site.

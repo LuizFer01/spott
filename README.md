@@ -20,7 +20,7 @@ Versão 28: modo dono no painel administrativo (o dono escolhe a academia e vê 
 | `site/js/moldura.js` | Foto com a moldura da academia: câmera na página, moldura automática, salvar e compartilhar |
 | `site/js/apresentacao.js` | Slides da apresentação (no painel e na página só para assistir) |
 | `site/css/apresentacao.css` | Visual da apresentação (palco 16:9 que escala) |
-| `site/css/perfis.css` | Os 4 perfis de página: Clássico, Impacto, Leve e Grafite |
+| `site/css/perfis.css` | Os 5 perfis de página: Clássico, Leve, Grafite, Pôster e Mosaico (o Impacto saiu; quem tinha ele salvo abre no Pôster) |
 | `site/fontes/` | Fontes locais (Bangers, Oswald, Fraunces e Space Grotesk, com as licenças) |
 | `site/img/apresentacao/` | Imagens da Vértice em cada perfil, usadas no slide dos perfis |
 | `site/css/academia.css` | O visual (as cores mudam por academia) |
