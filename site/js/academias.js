@@ -33,6 +33,16 @@ SPOTT.academias = {
     logo: "emblema", // img/forja/emblema.jpg (quadradinho da marca)
     logoCompleta: "logo", // img/forja/logo.jpg (cartão de apresentação e transição)
     perfil: "classico", // visual da página: "classico", "leve", "grafite", "poster" ou "mosaico"
+    extras: { // recursos extras: cada um liga ou desliga no painel
+      professores: { ligado: true, lista: [{ nome: "Carlos Mendes", funcao: "Musculação e avaliação física" }, { nome: "Juliana Prado", funcao: "Funcional e HIIT" }, { nome: "Rafael Torres", funcao: "Muay Thai, faixa preta" }] },
+      primeiraAula: { ligado: true, texto: "Não precisa ter experiência. O professor monta o treino com você.", itens: ["Chegue 10 minutos antes para a avaliação rápida.", "Venha com roupa confortável, tênis e uma garrafa de água.", "Avise o professor se tiver alguma dor ou lesão.", "No fim, você sai com o seu treino montado."] },
+      comodidades: { ligado: true, lista: ["estacionamento", "vestiario", "armarios", "ar", "wifi", "avaliacao"], beneficios: ["wellhub", "totalpass"], obsBeneficios: "Consulte o plano mínimo de cada aplicativo na unidade." },
+      avaliacao: { ligado: true, nota: "4,8", total: "612", link: "" },
+      numeros: { ligado: true, lista: [{ valor: "5", rotulo: "unidades pela cidade" }, { valor: "2.400", rotulo: "alunos treinando" }, { valor: "10", rotulo: "modalidades" }, { valor: "12", rotulo: "anos de academia" }] },
+      diaria: { ligado: true, preco: "35,00", texto: "Para visitantes e para quem quer conhecer a academia antes de fechar um plano." },
+      lotacao: { ligado: true, inicio: 5, niveis: [1, 2, 3, 3, 2, 1, 1, 1, 2, 1, 1, 1, 2, 3, 3, 3, 2, 1, 0] },
+      turmas: { ligado: true, filtro: true, lista: [{ aula: "HIIT", nivel: "Intermediário" }, { aula: "Funcional", nivel: "Iniciante" }, { aula: "Muay Thai", publico: "Adulto", nivel: "Todos os níveis" }, { aula: "Aulão de funcional", nivel: "Todos os níveis" }] }
+    },
     botaoTopo: "planos", // botão do canto superior direito: "planos", "eventos" ou "rota"
     capa: "musculacao", // foto que aparece desfocada no fundo da abertura
     capaPosicao: "center 88%", // parte da foto que aparece (mostra os aparelhos, não o teto)
@@ -185,6 +195,16 @@ SPOTT.academias = {
     logo: "emblema",
     logoCompleta: "logo",
     perfil: "leve",
+    extras: { // recursos extras: cada um liga ou desliga no painel
+      professores: { ligado: true, lista: [{ nome: "Bianca Rocha", funcao: "Pilates e mobilidade" }, { nome: "Diego Alves", funcao: "Funcional e corrida" }] },
+      primeiraAula: { ligado: true, itens: ["Escolha a turma e agende pelo WhatsApp.", "Venha com roupa leve. No pilates, use meias antiderrapantes.", "As turmas são pequenas, então o professor ajusta cada exercício para você."] },
+      comodidades: { ligado: true, lista: ["vestiario", "ar", "agua", "bicicletario"], beneficios: ["totalpass"] },
+      avaliacao: { ligado: true, nota: "4,9", total: "184", link: "" },
+      numeros: { ligado: false, lista: [] },
+      diaria: { ligado: false },
+      lotacao: { ligado: false },
+      turmas: { ligado: true, filtro: true, lista: [{ aula: "Funcional", nivel: "Todos os níveis" }, { aula: "Pilates", nivel: "Iniciante" }, { aula: "HIIT", nivel: "Avançado" }, { aula: "Mobilidade", publico: "Acima de 50 anos" }, { aula: "Treino de corrida", nivel: "Intermediário" }, { aula: "Aulão funcional", publico: "Pais e filhos" }] }
+    },
     botaoTopo: "planos",
     capa: "funcional",
     capaPosicao: "center 70%",
@@ -273,6 +293,16 @@ SPOTT.academias = {
     logo: "emblema",
     logoCompleta: "logo",
     perfil: "poster",
+    extras: { // recursos extras: cada um liga ou desliga no painel
+      professores: { ligado: true, lista: [{ nome: "Marina Lopes", funcao: "Musculação e hipertrofia" }, { nome: "Thiago Reis", funcao: "Spinning e HIIT" }, { nome: "Paula Nunes", funcao: "Yoga e pilates" }] },
+      primeiraAula: { ligado: true, itens: ["Agende pelo WhatsApp e diga qual modalidade quer experimentar.", "Traga roupa de treino, tênis e toalha.", "Um professor acompanha você na primeira aula inteira."] },
+      comodidades: { ligado: true, lista: ["estacionamento", "vestiario", "armarios", "ar", "wifi", "acessivel", "lanchonete"], beneficios: ["wellhub"] },
+      avaliacao: { ligado: true, nota: "4,7", total: "298", link: "" },
+      numeros: { ligado: true, lista: [{ valor: "1.200", rotulo: "metros quadrados de treino" }, { valor: "80", rotulo: "aparelhos novos" }, { valor: "6", rotulo: "modalidades" }, { valor: "18h", rotulo: "aberta por dia" }] },
+      diaria: { ligado: true, preco: "40,00" },
+      lotacao: { ligado: true, inicio: 5, niveis: [1, 2, 3, 2, 2, 1, 1, 1, 2, 1, 1, 1, 2, 3, 3, 2, 2, 1, 0] },
+      turmas: { ligado: true, filtro: false, lista: [{ aula: "HIIT", nivel: "Intermediário" }, { aula: "Yoga", nivel: "Todos os níveis" }] }
+    },
     botaoTopo: "planos",
     capa: "maquinas",
     capaPosicao: "center 55%",

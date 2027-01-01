@@ -526,6 +526,54 @@
   }
   const campo = (rotulo, id, valor, extra) => '<label>' + rotulo + '<input id="' + id + '" value="' + esc(valor) + '" ' + (extra || "") + "></label>";
   const area = (rotulo, id, valor, linhas) => '<label>' + rotulo + '<textarea id="' + id + '" rows="' + (linhas || 3) + '">' + esc(valor) + "</textarea></label>";
+  /* ---------- recursos extras: cada um liga ou desliga, e só aparece na página quando está ligado ---------- */
+  const marca = (id, rotulo, on) => '<label class="p-check"><input type="checkbox" id="' + id + '"' + (on ? " checked" : "") + "> " + rotulo + "</label>";
+  const linhas = (lista, f) => (lista || []).map(f).join("\n");
+  const NIVEIS_LOT = [["0", "Vazia"], ["1", "Tranquila"], ["2", "Movimentada"], ["3", "Cheia"]];
+  function blocoExtras(E) {
+    E = E || {};
+    const g = (k) => E[k] || {};
+    const com = g("comodidades"), lot = g("lotacao"), tur = g("turmas");
+    const niveis = Array.isArray(lot.niveis) && lot.niveis.length === 19 ? lot.niveis : [0, 1, 2, 3, 2, 1, 1, 1, 2, 1, 1, 1, 2, 3, 3, 2, 2, 1, 0];
+    const caixa = (k, titulo, dica, corpo) => '<div class="p-extra" data-extra="' + k + '">' + marca("x-" + k, "<b>" + titulo + "</b>", g(k).ligado) + '<p class="p-dica">' + dica + "</p>" + corpo + "</div>";
+    return '<fieldset id="sec-extras"><legend>Recursos extras</legend><p class="p-dica">Cada recurso só aparece na página quando está marcado. Desmarque para esconder sem perder o que foi escrito.</p>' +
+      caixa("professores", "Professores", "Um por linha, no formato Nome | O que ensina.", area("Professores", "x-prof", linhas(g("professores").lista, (x) => x.nome + " | " + (x.funcao || "")), 4)) +
+      caixa("primeiraAula", "Sua primeira aula", "O que o aluno precisa saber antes da aula experimental. Um item por linha.",
+        campo("Frase de abertura (opcional)", "x-pa-texto", g("primeiraAula").texto || "") + area("Itens", "x-pa-itens", (g("primeiraAula").itens || []).join("\n"), 4)) +
+      caixa("comodidades", "Comodidades e benefícios", "Marque o que a academia oferece e os aplicativos de benefício que ela aceita.",
+        '<div class="p-marcas">' + Object.keys(SPOTT.comodidades || {}).map((k) => marca("x-com-" + k, esc(SPOTT.comodidades[k]), (com.lista || []).includes(k))).join("") + "</div>" +
+        '<div class="p-marcas">' + Object.keys(SPOTT.beneficios || {}).map((k) => marca("x-ben-" + k, "Aceita " + esc(SPOTT.beneficios[k]), (com.beneficios || []).includes(k))).join("") + "</div>" +
+        campo("Observação sobre os benefícios (opcional)", "x-ben-obs", com.obsBeneficios || "")) +
+      caixa("avaliacao", "Nota no Google", "Use a nota verdadeira da academia no Google. O link abre a página de avaliações.",
+        '<div class="p-duas">' + campo("Nota (ex 4,8)", "x-av-nota", g("avaliacao").nota || "", 'inputmode="decimal" maxlength="3"') + campo("Número de avaliações", "x-av-total", g("avaliacao").total || "", 'inputmode="numeric"') + "</div>" +
+        campo("Link da página no Google (https)", "x-av-link", g("avaliacao").link || "", 'inputmode="url" placeholder="https://"')) +
+      caixa("numeros", "A academia em números", "Até 4 números verdadeiros, um por linha, no formato Número | O que é.", area("Números", "x-num", linhas(g("numeros").lista, (x) => x.valor + " | " + x.rotulo), 4)) +
+      caixa("diaria", "Diária para visitantes", "Preço para treinar um dia só. O botão abre o WhatsApp da unidade.",
+        '<div class="p-duas">' + campo("Preço (ex 35,00)", "x-dia-preco", g("diaria").preco || "", 'inputmode="decimal"') + campo("Texto (opcional)", "x-dia-texto", g("diaria").texto || "") + "</div>") +
+      caixa("lotacao", "Movimento ao longo do dia", "Opcional. Marque como a academia costuma ficar em cada horário, das 5h às 23h.",
+        '<div class="p-lotacao">' + niveis.map((n, i) => '<label><span>' + (5 + i) + 'h</span><select data-lot="' + i + '">' +
+          NIVEIS_LOT.map(([v, t]) => '<option value="' + v + '"' + (String(n) === v ? " selected" : "") + ">" + t + "</option>").join("") + "</select></label>").join("") + "</div>") +
+      caixa("turmas", "Turmas por público e nível", "Uma aula por linha, no formato Nome da aula | Público | Nível. Use o mesmo nome da grade. Público e nível podem ficar em branco.",
+        area("Turmas", "x-tur", linhas(tur.lista, (x) => x.aula + " | " + (x.publico || "") + " | " + (x.nivel || "")), 4) + marca("x-tur-filtro", "Mostrar o filtro de turmas acima da grade de aulas", tur.filtro)) +
+      "</fieldset>";
+  }
+  function lerExtras() {
+    const v = (id) => { const c = $("#" + id); return c ? c.value.trim() : ""; };
+    const on = (id) => { const c = $("#" + id); return !!(c && c.checked); };
+    const partes = (id) => v(id).split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((p) => p[0]);
+    const link = v("x-av-link");
+    return {
+      professores: { ligado: on("x-professores"), lista: partes("x-prof").map((p) => ({ nome: p[0], funcao: p[1] || "" })) },
+      primeiraAula: { ligado: on("x-primeiraAula"), texto: v("x-pa-texto"), itens: v("x-pa-itens").split("\n").map((x) => x.trim()).filter(Boolean) },
+      comodidades: { ligado: on("x-comodidades"), lista: Object.keys(SPOTT.comodidades || {}).filter((k) => on("x-com-" + k)),
+        beneficios: Object.keys(SPOTT.beneficios || {}).filter((k) => on("x-ben-" + k)), obsBeneficios: v("x-ben-obs") },
+      avaliacao: { ligado: on("x-avaliacao"), nota: v("x-av-nota"), total: v("x-av-total"), link: /^https:\/\//.test(link) ? link : "" },
+      numeros: { ligado: on("x-numeros"), lista: partes("x-num").slice(0, 4).map((p) => ({ valor: p[0], rotulo: p[1] || "" })) },
+      diaria: { ligado: on("x-diaria"), preco: v("x-dia-preco"), texto: v("x-dia-texto") },
+      lotacao: { ligado: on("x-lotacao"), inicio: 5, niveis: $$("[data-lot]").map((s) => Number(s.value)) },
+      turmas: { ligado: on("x-turmas"), filtro: on("x-tur-filtro"), lista: partes("x-tur").map((p) => ({ aula: p[0], publico: p[1] || "", nivel: p[2] || "" })) }
+    };
+  }
   const escolha = (rotulo, id, valor, opcoes) => '<label>' + rotulo + '<select id="' + id + '">' +
     opcoes.map(([v, t]) => '<option value="' + v + '"' + (v === valor ? " selected" : "") + ">" + t + "</option>").join("") + "</select></label>";
   const cor = (rotulo, id, valor) => '<label class="p-cor">' + rotulo + '<input type="color" id="' + id + '" value="' + esc(/^#[0-9a-f]{6}$/i.test(valor || "") ? valor : "#2D6CB5") + '"></label>';
@@ -761,7 +809,7 @@
     $("#e-endereco").innerHTML = 'Página: <a href="' + pagina(id) + '" target="_blank" rel="noopener">academia.html?a=' + esc(id) + "</a>";
     const ev = A.eventos || { mostrar: false, lista: [] };
     $("#e-indice").innerHTML = [["sec-identidade", "Identidade"], ["sec-visual", "Visual"], ["sec-pico", "Horários de pico"], ["sec-unidades", "Unidades"], ["sec-modalidades", "Modalidades"],
-      ["sec-planos", "Planos e preços"], ["sec-promo", "Promoções"], ["sec-fotos", "Fotos"], ["sec-eventos", "Eventos"], ["sec-avancado", "Avançado"]]
+      ["sec-planos", "Planos e preços"], ["sec-promo", "Promoções"], ["sec-fotos", "Fotos"], ["sec-eventos", "Eventos"], ["sec-extras", "Recursos extras"], ["sec-avancado", "Avançado"]]
       .map(([a, t]) => '<a href="#' + a + '">' + t + "</a>").join("");
     $("#form-editor").innerHTML =
       '<fieldset id="sec-identidade"><legend>Identidade</legend>' +
@@ -812,6 +860,7 @@
       '<fieldset id="sec-eventos"><legend>Eventos</legend><label class="p-check"><input type="checkbox" id="e-ev-mostrar"' + (ev.mostrar ? " checked" : "") + "> Mostrar a seção de eventos e o aviso no topo</label>" +
         '<div id="e-eventos">' + (ev.lista || []).slice().sort((x, y) => dataDoEvento(x).localeCompare(dataDoEvento(y))).map((x) => linhaEvento(x)).join("") +
         '</div><p class="p-dica" id="e-ev-vazio"' + ((ev.lista || []).length ? " hidden" : "") + '>Nenhum evento cadastrado.</p><button type="button" class="botao contorno" id="e-ev-novo">Novo evento</button></fieldset>' +
+      blocoExtras(A.extras) +
       '<fieldset id="sec-avancado"><legend>Grade de aulas, depoimentos e perguntas (avançado)</legend>' +
         '<div class="p-trava" id="e-trava"><p>Editor avançado bloqueado. Para abrir, confirme a sua senha.</p>' +
           '<div class="p-trava-linha"><input type="password" id="e-senha-trava" autocomplete="current-password" aria-label="Sua senha"><button type="button" class="botao contorno" id="e-destravar">Desbloquear</button></div>' +
@@ -1004,7 +1053,8 @@
       sobreModalidades: sobre,
       coresOriginais: originais(editando),
       unidades: unidades, planos: planos, estrutura: lerFotos(), promocoes: promocoes, promocao: null,
-      eventos: { mostrar: $("#e-ev-mostrar").checked, lista: lista }
+      eventos: { mostrar: $("#e-ev-mostrar").checked, lista: lista },
+      extras: lerExtras()
     });
     if (MODO === "academia") {
       // o que é do dono fica exatamente como estava (as regras do banco também conferem isso)

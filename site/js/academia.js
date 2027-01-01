@@ -23,6 +23,7 @@ SPOTT.montar = function () {
   const varias = A.unidades.length > 1;
   let uni = A.unidades[0];
   let diaEscolhido = new Date().getDay();
+  let filtroAula = "";
 
   /* ---------- perfil (visual) da página: clássico, leve, grafite, pôster ou mosaico ---------- */
   const PERFIS = { classico: "Clássico", leve: "Leve", grafite: "Grafite", poster: "Pôster", mosaico: "Mosaico" };
@@ -312,10 +313,24 @@ SPOTT.montar = function () {
     $("#dias").innerHTML = ordem.map((d) =>
       '<button type="button" role="tab" data-dia="' + d + '" aria-selected="' + (d === diaEscolhido) + '" class="' + (g[d] ? "" : "vazio") + (d === hoje ? " hoje" : "") + '">' +
       DIAS[d] + (d === hoje ? "<small>hoje</small>" : "") + "</button>").join("");
-    const aulas = g[diaEscolhido] || [];
+    // turmas por público e nível (opcional): etiquetas na aula e filtro acima da grade
+    const TURMAS = (A.extras && A.extras.turmas && A.extras.turmas.ligado && A.extras.turmas.lista) || [];
+    const turma = (nome) => TURMAS.find((t) => String(t.aula || "").toLowerCase() === String(nome).toLowerCase());
+    const etiquetas = (nome) => { const t = turma(nome); return t ? [t.publico, t.nivel].filter(Boolean) : []; };
+    const todasEtiq = Array.from(new Set(Object.values(g).flat().flatMap(([, nome]) => etiquetas(nome))));
+    const comFiltro = A.extras && A.extras.turmas && A.extras.turmas.filtro && todasEtiq.length > 0;
+    if (!todasEtiq.includes(filtroAula)) filtroAula = "";
+    const filtroEl = $("#filtro-aulas");
+    if (comFiltro) {
+      const html = '<div class="chips filtro-aulas" id="filtro-aulas" role="group" aria-label="Filtrar turmas">' + ["", ...todasEtiq].map((f) =>
+        '<button type="button" data-filtro="' + esc(f) + '" aria-pressed="' + (f === filtroAula) + '" aria-selected="' + (f === filtroAula) + '">' + (f ? esc(f) : "Todas") + "</button>").join("") + "</div>";
+      if (filtroEl) filtroEl.outerHTML = html; else $("#dias").insertAdjacentHTML("afterend", html);
+    } else if (filtroEl) filtroEl.remove();
+    const aulas = (g[diaEscolhido] || []).filter(([, nome]) => !filtroAula || etiquetas(nome).includes(filtroAula));
     $("#grade").innerHTML = aulas.length
-      ? aulas.map(([h, nome]) => '<li><b>' + hora(h) + "</b><span>" + esc(nome) + '</span><button type="button" class="link-aula" data-acao="aula" data-aula="' + esc(nome) + '" data-hora="' + h + '">Experimentar</button></li>').join("")
-      : '<li class="sem-aula">Sem aulas coletivas neste dia.' + (temMusculacao() ? " A musculação segue o horário de treino." : "") + "</li>";
+      ? aulas.map(([h, nome]) => '<li><b>' + hora(h) + "</b><span>" + esc(nome) + (etiquetas(nome).length ? '<span class="etiquetas">' + etiquetas(nome).map((e) => "<em>" + esc(e) + "</em>").join("") + "</span>" : "") +
+        '</span><button type="button" class="link-aula" data-acao="aula" data-aula="' + esc(nome) + '" data-hora="' + h + '">Experimentar</button></li>').join("")
+      : '<li class="sem-aula">' + (filtroAula ? "Sem turmas " + esc(filtroAula.toLowerCase()) + " neste dia." : "Sem aulas coletivas neste dia." + (temMusculacao() ? " A musculação segue o horário de treino." : "")) + "</li>";
   }
 
   /* ---------- planos ---------- */
@@ -482,6 +497,66 @@ SPOTT.montar = function () {
     if (e.key === "ArrowLeft") $("#visor .ant").click();
   });
 
+  /* ---------- recursos extras (versão 29): cada um liga ou desliga no painel ---------- */
+  // professores, primeira aula, comodidades e benefícios, nota no Google, números, diária,
+  // lotação por horário e turmas por público e nível (com filtro na grade de aulas)
+  const EX = A.extras || {};
+  const ligado = (k) => !!(EX[k] && EX[k].ligado);
+  const exemplo = SPOTT.demo ? '<span class="ex-exemplo">exemplo</span>' : "";
+  const secao = (idSec, titulo, sub, corpo, aviso) => '<section class="bloco extra" id="' + idSec + '"><h2>' + titulo + "</h2>" + (sub ? '<p class="sub">' + sub + "</p>" : "") + corpo +
+    (aviso && SPOTT.demo ? '<p class="aviso">' + aviso + "</p>" : "") + "</section>";
+  const COMODIDADES = SPOTT.comodidades || {}, BENEFICIOS = SPOTT.beneficios || {};
+  if (ligado("avaliacao") && EX.avaliacao.nota) {
+    const av = EX.avaliacao;
+    const miolo = '<span class="nota-estrelas" aria-hidden="true">★</span><b>' + esc(av.nota) + "</b><span>no Google" + (av.total ? " | " + esc(av.total) + " avaliações" : "") + "</span>" + exemplo;
+    const link = /^https:\/\//.test(av.link || "") && !SPOTT.demo;
+    $("#fatos").insertAdjacentHTML("afterend", link
+      ? '<a class="nota-google" href="' + esc(av.link) + '" target="_blank" rel="noopener">' + miolo + "</a>"
+      : (SPOTT.demo ? '<button type="button" class="nota-google" data-acao="google">' + miolo + "</button>" : '<p class="nota-google">' + miolo + "</p>"));
+  }
+  const depois = (alvo, html) => { const el = $(alvo); if (el) el.insertAdjacentHTML("afterend", html); };
+  if (ligado("comodidades") && ((EX.comodidades.lista || []).length || (EX.comodidades.beneficios || []).length)) {
+    const c = EX.comodidades;
+    depois("#unidades", secao("comodidades", "Comodidades", "O que a academia oferece além dos treinos.",
+      '<ul class="comodidades">' + (c.lista || []).filter((k) => COMODIDADES[k]).map((k) => "<li>" + esc(COMODIDADES[k]) + "</li>").join("") + "</ul>" +
+      ((c.beneficios || []).length ? '<div class="beneficios"><p>Aceitamos</p>' + c.beneficios.filter((k) => BENEFICIOS[k]).map((k) => '<span class="beneficio b-' + k + '">' + BENEFICIOS[k] + "</span>").join("") +
+        (c.obsBeneficios ? "<small>" + esc(c.obsBeneficios) + "</small>" : "") + "</div>" : "")));
+  }
+  if (ligado("numeros") && (EX.numeros.lista || []).length) {
+    depois("#modalidades", secao("numeros", "A academia em números", "", '<ul class="numeros">' + EX.numeros.lista.slice(0, 4).map((n) =>
+      "<li><b>" + esc(n.valor) + "</b><span>" + esc(n.rotulo) + "</span></li>").join("") + "</ul>", "Números de exemplo. Na página real entram os números da própria academia."));
+  }
+  if (ligado("primeiraAula") && (EX.primeiraAula.itens || []).length) {
+    depois("#aulas", secao("primeira-aula", "Sua primeira aula", EX.primeiraAula.texto ? esc(EX.primeiraAula.texto) : "Não precisa ter experiência. O professor acompanha você do começo ao fim.",
+      '<ol class="primeira">' + EX.primeiraAula.itens.map((t) => "<li>" + esc(t) + "</li>").join("") + "</ol>" +
+      '<button class="botao principal grande" type="button" data-acao="aula">Agendar aula experimental grátis</button>'));
+  }
+  if (ligado("professores") && (EX.professores.lista || []).length) {
+    const iniciais = (n) => String(n).trim().split(/\s+/).slice(0, 2).map((x) => x.charAt(0)).join("").toUpperCase();
+    const antes = $("#depoimentos");
+    const html = secao("professores", "Professores", "Quem acompanha o seu treino.", '<ul class="professores">' + EX.professores.lista.map((pr) =>
+      '<li><span class="prof-sigla" aria-hidden="true">' + esc(iniciais(pr.nome)) + "</span><span><b>" + esc(pr.nome) + "</b><small>" + esc(pr.funcao || "") + "</small></span></li>").join("") + "</ul>",
+      "Professores de exemplo. Na página real entram os professores da própria academia.");
+    if (antes) antes.insertAdjacentHTML("beforebegin", html); else depois("#aulas", html);
+  }
+  if (ligado("diaria") && EX.diaria.preco) {
+    const lp = $("#lista-planos");
+    if (lp) lp.insertAdjacentHTML("afterend", '<div class="diaria"><div><p class="diaria-rotulo">Diária</p><b>R$ ' + esc(EX.diaria.preco) + "</b><span>" +
+      esc(EX.diaria.texto || "Para visitantes e para quem quer conhecer a academia antes de fechar um plano.") + '</span></div><button type="button" class="botao contorno" data-acao="diaria">Quero a diária</button></div>');
+  }
+  if (ligado("lotacao") && Array.isArray(EX.lotacao.niveis) && EX.lotacao.niveis.length) {
+    const NOMES = ["Vazia", "Tranquila", "Movimentada", "Cheia"];
+    const h0 = Number(EX.lotacao.inicio || 5), agoraH = new Date().getHours();
+    const barras = EX.lotacao.niveis.map((n, i) => {
+      const nv = Math.max(0, Math.min(3, Number(n) || 0)), h = h0 + i;
+      return '<li class="lot-' + nv + (h === agoraH ? " lot-agora" : "") + '" style="--n:' + nv + '"><i></i><span>' + h + "h</span></li>";
+    }).join("");
+    depois("#nota-pico", '<div class="lotacao"><p class="lotacao-titulo">Movimento ao longo do dia</p><ol class="lotacao-barras" aria-hidden="true">' + barras + "</ol>" +
+      '<p class="so-leitor">' + EX.lotacao.niveis.map((n, i) => (h0 + i) + "h " + NOMES[Math.max(0, Math.min(3, Number(n) || 0))]).join(", ") + ".</p>" +
+      '<ul class="lotacao-legenda" aria-hidden="true"><li><i class="lot-1"></i>Tranquila</li><li><i class="lot-2"></i>Movimentada</li><li><i class="lot-3"></i>Cheia</li></ul>' +
+      (SPOTT.demo ? '<p class="aviso">Movimento de exemplo. Na página real, a academia informa o movimento de cada horário.</p>' : "") + "</div>");
+  }
+
   /* Seções aparecem com um leve movimento ao rolar a página */
   if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.documentElement.classList.add("anima");
@@ -521,6 +596,8 @@ SPOTT.montar = function () {
     }
     const d = ev.target.closest("[data-dia]");
     if (d) { diaEscolhido = Number(d.dataset.dia); desenharAulas(); return; }
+    const fa = ev.target.closest("[data-filtro]");
+    if (fa) { filtroAula = fa.dataset.filtro; desenharAulas(); const b = $('[data-filtro="' + CSS.escape(filtroAula) + '"]'); if (b) b.focus(); return; }
     const v = ev.target.closest("[data-ver]");
     if (v) { const todas = $$("#fotos .foto"); const visiveis = todas.filter((f) => !f.classList.contains("sem-foto")); abrirVisor(Math.max(0, visiveis.indexOf(v.closest(".foto")))); return; }
     if (ev.target.closest("[data-visor-fechar]")) { fecharVisor(); return; }
@@ -596,6 +673,12 @@ SPOTT.montar = function () {
       if (!SPOTT.demo) { window.open(linkRota(uni), "_blank", "noopener"); return; }
       abrirFolha('<p class="folha-rotulo">Demonstração</p><h2 id="folha-titulo">Isso abriria o mapa</h2><p>Na página real, abre o Google Maps com a rota até ' +
         esc(uni.endereco) + ". Como esta academia é fictícia, o endereço não existe.</p>" +
+        '<button class="botao principal grande" type="button" data-fechar>Entendi</button>');
+    } else if (tipo === "diaria") {
+      enviar(uni.whatsapp, "Olá! Quero treinar com a diária" + (varias ? " na unidade " + uni.nome : "") + ". Como funciona?", varias ? "a unidade " + uni.nome : "a " + A.nome);
+    } else if (tipo === "google") {
+      if (!SPOTT.demo) return;
+      abrirFolha('<p class="folha-rotulo">Demonstração</p><h2 id="folha-titulo">Isso abriria o Google</h2><p>Na página real, abre a página da academia no Google, com todas as avaliações dos alunos. Como esta academia é fictícia, a nota é de exemplo.</p>' +
         '<button class="botao principal grande" type="button" data-fechar>Entendi</button>');
     } else if (tipo === "aula") {
       formularioAula(el && el.dataset.aula, el && el.dataset.hora);

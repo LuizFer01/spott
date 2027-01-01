@@ -63,6 +63,11 @@ window.SPOTT = window.SPOTT || {};
     }
   };
 
+  /* recursos extras: nomes das comodidades e dos benefícios (página e painel usam os mesmos) */
+  S.comodidades = { estacionamento: "Estacionamento", vestiario: "Vestiário com chuveiro", armarios: "Armários", ar: "Ar condicionado", wifi: "Wifi grátis", agua: "Água gelada",
+    acessivel: "Acessível para cadeira de rodas", bicicletario: "Bicicletário", lanchonete: "Lanchonete", avaliacao: "Avaliação física", espaco_kids: "Espaço kids" };
+  S.beneficios = { wellhub: "Wellhub", totalpass: "TotalPass" };
+
   /* modelo de academia nova (o painel parte daqui) */
   S.modeloAcademia = function (id, nome) {
     return {
