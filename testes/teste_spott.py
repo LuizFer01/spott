@@ -177,7 +177,8 @@ try:
         # perfis: cada um com marcas próprias, não só de cor
         MARCAS = {
             "classico": "!document.querySelector('.correr') && !document.querySelector('.heroi-foto') && !document.querySelector('.em-colunas')",
-            "impacto": "!!document.querySelector('.correr') && getComputedStyle(document.querySelector('#nome')).fontFamily.includes('Oswald') && getComputedStyle(document.querySelector('.modalidade')).display === 'grid'",
+            "poster": "!!document.querySelector('.correr') && getComputedStyle(document.querySelector('#nome')).fontFamily.includes('Oswald') && getComputedStyle(document.querySelector('.modalidade')).display === 'grid' && getComputedStyle(document.querySelector('.app')).backgroundColor === 'rgb(181, 72, 42)'",
+            "mosaico": "!!document.querySelector('.heroi-foto') && getComputedStyle(document.querySelector('main')).display === 'grid' && getComputedStyle(document.querySelector('.app')).backgroundColor === 'rgb(230, 232, 235)' && getComputedStyle(document.querySelector('#unidades')).backgroundColor === 'rgb(255, 255, 255)'",
             "leve": "!!document.querySelector('.heroi-foto') && getComputedStyle(document.querySelector('#nome')).fontFamily.includes('Fraunces') && getComputedStyle(document.body).backgroundColor !== '' && getComputedStyle(document.querySelector('.app')).backgroundColor === 'rgb(255, 255, 255)'",
             "grafite": "document.querySelectorAll('main > .bloco.em-colunas').length >= 5 && getComputedStyle(document.body).fontFamily.includes('Space Grotesk') && getComputedStyle(document.querySelector('.app')).backgroundColor === 'rgb(71, 76, 83)'",
         }
@@ -186,13 +187,13 @@ try:
             checar("perfil " + pf + ": aplicado, com layout próprio", pg.evaluate("document.documentElement.classList.contains('perfil-" + pf + "')") and pg.evaluate(js))
             checar("perfil " + pf + ": não passa da largura do celular", pg.evaluate("document.documentElement.scrollWidth") <= 360)
         pg.goto(URL + "vertice/"); pg.wait_for_timeout(500)
-        checar("vértice: página pela pasta vertice/, no perfil Impacto", pg.inner_text("#nome").replace("\n", " ").strip().upper() == "VÉRTICE ACADEMIA" and pg.evaluate("document.documentElement.classList.contains('perfil-impacto')"))
+        checar("vértice: página pela pasta vertice/, no perfil Pôster", pg.inner_text("#nome").replace("\n", " ").strip().upper() == "VÉRTICE ACADEMIA" and pg.evaluate("document.documentElement.classList.contains('perfil-poster')"))
         checar("vértice: logo e 4 fotos carregam", pg.evaluate("[...document.querySelectorAll('#sigla img, #fotos img')].every(i => i.complete && i.naturalWidth > 0)") and pg.locator("#fotos img").count() == 4)
         checar("vértice: sem hífen no texto visível", not pg.evaluate("document.body.innerText.split('\\n').filter(l => /\\S-\\S/.test(l))"))
         checar("rodapé: direitos e Página criada com Spott numa linha", "Vértice Academia" in pg.inner_text(".rodape-linha") and "criada com" in pg.inner_text(".rodape-linha"))
         checar("perfil: sem seletor de perfil nas páginas das academias", pg.locator(".troca-perfil").count() == 0)
         pg.goto(URL); pg.wait_for_timeout(300)
-        checar("plataforma: chamada dos 4 perfis", pg.locator(".perfis-lista a").count() == 4)
+        checar("plataforma: chamada dos 5 perfis", pg.locator(".perfis-lista a").count() == 5)
         checar("plataforma: botão e atalho para a apresentação", pg.locator('.heroi a[href="apresentacao.html"]').count() == 1 and pg.locator('a.assistir[href="apresentacao.html"]').count() == 1)
         pg.goto(URL + "apresentacao.html"); pg.wait_for_timeout(900)
         checar("apresentação: abre sozinha no slide 1 de 12", pg.inner_text("#ap-conta").strip() == "01 / 12" and "cadastro" in pg.inner_text("#ap-slide"))
@@ -204,7 +205,7 @@ try:
         pg.evaluate("SPOTT_AP.ir(6)"); pg.wait_for_timeout(900)
         checar("apresentação: fotos da Vértice e vagas em branco", pg.locator("#ap-slide .ap-fotos .com-foto img").count() == 4 and pg.locator("#ap-slide .ap-fotos .vaga").count() == 2 and pg.evaluate("[...document.querySelectorAll('#ap-slide .ap-fotos img')].every(i => i.complete && i.naturalWidth > 0)"))
         pg.evaluate("SPOTT_AP.ir(8)"); pg.wait_for_timeout(900)
-        checar("apresentação: os 4 perfis aparecem", pg.locator("#ap-slide .ap-perfis figure").count() == 4 and pg.evaluate("[...document.querySelectorAll('#ap-slide .ap-tel img')].every(i => i.complete && i.naturalWidth > 0)"))
+        checar("apresentação: os 5 perfis aparecem", pg.locator("#ap-slide .ap-perfis figure").count() == 5 and pg.evaluate("[...document.querySelectorAll('#ap-slide .ap-tel img')].every(i => i.complete && i.naturalWidth > 0)"))
         checar("apresentação: o palco ocupa a tela inteira", pg.evaluate("(() => { const r = document.querySelector('#ap').getBoundingClientRect(); return r.width === innerWidth && Math.abs(r.height - innerHeight) < 2 })()"))
         # versão 26: plano em grupo, promoções em lista, datas especiais e faixa
         import datetime
@@ -224,9 +225,9 @@ try:
         checar("datas especiais: aviso no horário só quando a semana tem data especial", (pg.locator("#aviso-semana").count() == 1) == bool(na_semana))
         if na_semana:
             checar("datas especiais: o dia fechado mostra o motivo na faixa", exc[na_semana[0]] in pg.inner_text("#semana li.especial >> nth=0") or "Fechada" in pg.inner_text("#semana li.especial >> nth=0"))
-        checar("faixa correndo: desligada no Clássico, ligada no Impacto", pg.locator(".correr").count() == 0)
+        checar("faixa correndo: desligada no Clássico, ligada no Pôster", pg.locator(".correr").count() == 0)
         pg.goto(URL + "vertice/"); pg.wait_for_timeout(500)
-        checar("faixa correndo: aparece na Vértice (Impacto)", pg.locator(".correr").count() == 1)
+        checar("faixa correndo: aparece na Vértice (Pôster)", pg.locator(".correr").count() == 1)
         checar("foto com a moldura: cartão nas redes", pg.is_visible("#rede-cam"))
         pg.goto(URL + "apresentacao.html"); pg.wait_for_timeout(600)
         pg.evaluate("SPOTT_AP.ir(9)"); pg.wait_for_timeout(900)
