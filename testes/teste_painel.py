@@ -225,6 +225,7 @@ try:
         checar("plano em grupo salvo com o número de pessoas", any(x.get("nome") == "Trio" and x.get("grupo") == 3 and x.get("preco") == "199,90" for x in salvo["planos"]["promoverao"]))
         checar("faixa e foto com moldura salvas", salvo.get("faixa") is True and salvo.get("fotoMoldura") is True)
         checar("fotos: ordem mudada e última excluída", len(salvo["estrutura"]) == 9 and salvo["estrutura"][1]["imagem"] == primeira_foto)
+        checar("recursos extras: seção no editor e gravados ao salvar", salvo.get("extras", {}).get("professores", {}).get("ligado") is True and len(salvo["extras"]["lotacao"]["niveis"]) == 19)
         checar("salvar grava slogan, perfil e descrição da modalidade", salvo["slogan"] == "Força todo dia." and salvo["perfil"] == "poster" and salvo["sobreModalidades"]["spinning"] == "Spinning com luz e música.")
         checar("evento novo gravado com data", any(e.get("titulo") == "Festa de fim de ano" and e.get("data") == "2027-01-10" for e in salvo["eventos"]["lista"]))
         checar("salvar mantém a academia ativa", salvo["ativa"] is True)
