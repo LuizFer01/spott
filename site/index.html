@@ -7,51 +7,83 @@
 <meta name="description" content="Spott monta a página da sua academia para o celular: unidades, horários, planos, grade de aulas e aula experimental direto no WhatsApp. Um link só para a bio do Instagram.">
 <meta name="theme-color" content="#000000">
 <link rel="preload" href="fontes/bangers.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/oswald.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/academia.css">
 <link rel="stylesheet" href="css/perfis.css">
 <style>
-:root { --cor: #F5F5F5; --fundo: #000000; --fundo2: #111111; --suave: #FFFFFF; --linha: #2A2A2A; --texto: #F2F2F2; --texto2: #A3A3A3; --raio: 0; }
-/* nome da marca: letra de quadrinho, com sombra deslocada de impressão */
+/* Spott: estilo esportivo bruto | preto, branco e verde limão, letra condensada, grade marcada, tudo reto */
+:root { --verde: #C6F432; --verde2: #D8FF5C; --cor: var(--verde); --fundo: #000000; --fundo2: #0E0E0E; --suave: #FFFFFF; --linha: #262626; --texto: #F2F2F2; --texto2: #A3A3A3; --raio: 0;
+  --condensada: "Oswald", "Arial Narrow", var(--letra); }
+.pular { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 14px; background: var(--verde); color: #000; font-weight: 700; text-decoration: none; }
+.pular:focus { top: 10px; }
+:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+
+/* marca: letra de quadrinho, com sombra deslocada de impressão */
 .logo { display: inline-flex; align-items: baseline; text-decoration: none; font-family: "Bangers", var(--letra); font-weight: 400; font-size: 28px; letter-spacing: .05em; line-height: 1;
   color: #fff; text-shadow: 2px 2px 0 #4A4A4A; }
-/* o ponto da marca: preto, com listras brancas finas cortando, e um contorno branco */
-.ponto { display: inline-block; border-radius: 50%; border: 1.5px solid #fff; background: #000000 repeating-linear-gradient(135deg, #fff 0 1.1px, transparent 1.1px 3.2px); }
+/* o ponto da marca: verde, com listras pretas finas cortando */
+.ponto { display: inline-block; border-radius: 50%; border: 1.5px solid var(--verde); background: var(--verde) repeating-linear-gradient(135deg, #000 0 1.1px, transparent 1.1px 3.2px); }
 .logo .ponto { width: 9px; height: 9px; margin-left: 3px; }
-.botao.principal { background-color: #F5F5F5; color: #000000; background-image: url("img/desgaste-escuro.svg"); }
-.botao.principal:hover { background-color: #FFFFFF; }
-/* abertura com fundo de retícula, como nos quadrinhos: estático e desfocado */
+.topo .logo { transition: opacity .2s ease; }
+.topo.sem-logo .logo { opacity: 0; pointer-events: none; }
+
+/* botões: verde com letra preta, ou escuro com contorno */
+.botao.principal { background-color: var(--verde); color: #000000; background-image: url("img/desgaste-escuro.svg"); font-weight: 700; }
+.botao.principal:hover { background-color: var(--verde2); }
+.botao.contorno { background-color: #141414; box-shadow: inset 0 0 0 1px #333; }
+.botao.contorno:hover { background-color: #1C1C1C; box-shadow: inset 0 0 0 1px #5A5A5A; }
+
+/* topo: marca, seções no computador e as duas entradas */
+.topo-nav { display: none; }
+.topo-nav a { color: var(--texto2); text-decoration: none; font-weight: 600; font-size: 14.5px; padding: 8px 2px; border-bottom: 2px solid transparent; }
+.topo-nav a:hover { color: #fff; border-bottom-color: var(--verde); }
+.topo-acoes { display: flex; gap: 8px; align-items: center; }
+.admin-longo { display: none; }
+@media (min-width: 560px) { .admin-longo { display: inline; } .admin-curto { display: none; } }
+
+/* abertura: texto de um lado, o produto funcionando do outro */
 .heroi { position: relative; overflow: hidden; isolation: isolate; border-top: 0; padding-top: 30px; }
-.heroi::before { content: ""; position: absolute; inset: -8px; z-index: -2; background: url("img/fundo-spott.svg") center / cover no-repeat; filter: blur(.9px); opacity: .5; }
-.heroi::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 60%, var(--fundo) 100%); }
-.marca-grande { margin: 0 0 12px; font-family: "Bangers", var(--letra); font-size: 56px; line-height: .9; letter-spacing: .04em; color: #fff;
-  text-shadow: 3px 3px 0 #4A4A4A, -2px -1px 0 rgba(255, 255, 255, .18); }
-.marca-grande .ponto { width: 14px; height: 14px; margin-left: 5px; border-width: 2px; background-image: repeating-linear-gradient(135deg, #fff 0 1.6px, transparent 1.6px 4.2px); }
-.heroi h1 { font-size: clamp(28px, 8vw, 36px); margin-bottom: 14px; }
-.heroi h1 em { font-style: normal; color: #fff; background: linear-gradient(transparent 62%, rgba(255, 255, 255, .16) 62%); }
-.demos { display: grid; gap: 18px; margin-top: 16px; }
-.demo { position: relative; display: grid; justify-items: center; gap: 6px; padding: 0 18px 18px; text-align: center; text-decoration: none; overflow: hidden;
-  border-radius: 0; border: 1px solid var(--linha); border-left: 3px solid var(--c); background: var(--fundo2);
-  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
-.demo-foto { display: block; width: calc(100% + 36px); height: 150px; margin: 0 -18px; overflow: hidden; position: relative; }
-.demo-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 70%; transition: transform .5s ease; }
-.demo-foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, var(--fundo2) 100%); }
-.demo .sigla { width: 64px; height: 64px; margin-top: -36px; position: relative; z-index: 1; font-size: 22px; background: var(--c); border: 3px solid var(--fundo2); border-radius: 0; }
-.demo-nome { font-size: 19px; font-weight: 700; margin-top: 2px; }
-.demo-slogan { color: color-mix(in srgb, var(--c) 45%, #fff); font-size: 14.5px; font-weight: 600; }
-.demo p { margin: 10px 0 4px; width: 100%; color: var(--texto2); font-size: 14.5px; line-height: 1.75; text-align: justify; text-align-last: center; }
-.demo .ir { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 18px; background: #1A1A1A url("img/desgaste.svg") 30% 40% / 260px 64px;
-  color: #fff; font-weight: 600; font-size: 14.5px; transition: border-color .2s ease, background-color .2s ease; }
+.heroi::before { content: ""; position: absolute; inset: -8px; z-index: -2; background: url("img/fundo-spott.svg") center / cover no-repeat; filter: blur(.9px); opacity: .32; }
+.heroi::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 55%, var(--fundo) 100%); }
+.marca-grande { margin: 0 0 14px; font-family: "Bangers", var(--letra); font-size: 64px; line-height: .9; letter-spacing: .04em; color: #fff;
+  text-shadow: 4px 4px 0 var(--verde); }
+.marca-grande .ponto { width: 15px; height: 15px; margin-left: 6px; border-width: 2px; background-image: repeating-linear-gradient(135deg, #000 0 1.6px, transparent 1.6px 4.2px); }
+.heroi h1 { font-family: var(--condensada); font-weight: 600; font-size: clamp(34px, 10vw, 44px); line-height: 1.04; letter-spacing: -.005em; margin-bottom: 16px; }
+.heroi .texto { color: #C8C8C8; }
+.play { flex: none; width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent currentColor; }
+.botao-assistir { gap: 10px; }
+.vitrine { display: none; }
+
+/* títulos das seções */
+.bloco h2 { font-family: var(--condensada); font-weight: 600; font-size: 32px; line-height: 1.08; letter-spacing: 0; margin-bottom: 8px; }
+
+/* academias de exemplo: mosaico de quadrados com a foto inteira e o texto por cima */
+.demos { display: grid; gap: 12px; margin-top: 18px; }
+.demo { position: relative; display: grid; align-content: end; justify-items: start; gap: 6px; min-height: 340px; padding: 20px; text-decoration: none; overflow: hidden; isolation: isolate;
+  background: var(--fundo2); border: 1px solid var(--linha); border-top: 4px solid var(--c); color: #fff; transition: border-color .2s ease; }
+.demo-foto { position: absolute; inset: 0; z-index: -2; }
+.demo-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; transition: transform .6s ease; }
+.demo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, .05) 20%, rgba(0, 0, 0, .62) 55%, rgba(0, 0, 0, .94) 100%); }
+.demo .sigla { width: 56px; height: 56px; border-radius: 0; border: 2px solid #000; background: var(--c); overflow: hidden; }
+.demo .sigla img { width: 100%; height: 100%; object-fit: cover; }
+.demo-nome { font-family: var(--condensada); font-weight: 600; font-size: 32px; line-height: 1.05; margin-top: 6px; }
+.demo-slogan { color: #E6E6E6; font-size: 15px; font-weight: 600; }
+.demo p { margin: 4px 0 0; max-width: 52ch; color: #C9C9C9; font-size: 14.5px; line-height: 1.6; }
+.demo .ir { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px 16px; background: #000; color: var(--verde); font-weight: 700; font-size: 14.5px; box-shadow: inset 0 0 0 1px #333; }
 .demo .ir svg { transition: transform .2s ease; }
-.demo:hover, .demo:focus-visible { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c) 60%, var(--linha)); border-left-color: var(--c); box-shadow: 0 10px 28px rgba(0, 0, 0, .45); }
-.demo:hover .demo-foto img, .demo:focus-visible .demo-foto img { transform: scale(1.05); }
-.demo:hover .ir, .demo:focus-visible .ir { background-color: color-mix(in srgb, var(--c) 30%, #1A1A1A); }
+.demo:hover, .demo:focus-visible { border-color: #4A4A4A; border-top-color: var(--c); }
+.demo:hover .demo-foto img, .demo:focus-visible .demo-foto img { transform: scale(1.04); }
+.demo:hover .ir, .demo:focus-visible .ir { background: var(--verde); color: #000; box-shadow: none; }
 .demo:hover .ir svg, .demo:focus-visible .ir svg { transform: translateX(4px); }
-.demo:active { transform: scale(.99); }
-.perfis { margin-top: 22px; text-align: center; }
-.perfis-titulo { margin: 0; font-weight: 700; font-size: 17px; }
-.perfis-texto { margin: 6px 0 12px; color: var(--texto2); font-size: 14.5px; }
+.demo:active { transform: scale(.995); }
+
+/* perfis de página */
+.perfis { margin-top: 36px; }
+.perfis-titulo { margin: 0; font-family: var(--condensada); font-weight: 600; font-size: 24px; }
+.perfis-texto { margin: 6px 0 14px; color: var(--texto2); font-size: 14.5px; }
 .perfis-lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.perfis-lista a:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .pf-mini { display: grid; align-content: end; gap: 4px; height: 92px; margin-bottom: 6px; padding: 10px; position: relative; overflow: hidden; text-align: left; }
 .pf-mini i { position: absolute; inset: 0 0 auto 0; height: 44px; }
 .pf-mini em { position: relative; font-style: normal; font-size: 24px; line-height: 1; }
@@ -60,183 +92,216 @@
 .pf-classico .pf-mini { background: #0D1117; border-radius: 8px; color: #fff; }
 .pf-classico .pf-mini i { background: linear-gradient(180deg, #5b3427, #0D1117); filter: blur(2px); }
 .pf-classico .pf-mini em { font-weight: 700; } .pf-classico .pf-mini u { background: #30363D; border-radius: 3px; }
-.pf-impacto .pf-mini { background: #09090B; color: #fff; }
-.pf-impacto .pf-mini i { height: 62px; background: linear-gradient(180deg, #6b4a3a, #09090B); }
-.pf-impacto .pf-mini em { font: 700 30px "Oswald", sans-serif; } .pf-impacto .pf-mini u { background: #B5482A; height: 6px; }
+.pf-poster .pf-mini { background: #B5482A; color: #fff; }
+.pf-poster .pf-mini i { height: 54px; background: linear-gradient(180deg, #2a120b, #B5482A); }
+.pf-poster .pf-mini em { font: 700 30px "Oswald", sans-serif; text-shadow: 2px 2px 0 #000; } .pf-poster .pf-mini u { background: #000; height: 6px; }
+.pf-mosaico .pf-mini { background: #E6E8EB; color: #15171A; grid-template-columns: 1fr 1fr; gap: 4px; align-content: stretch; padding: 6px; }
+.pf-mosaico .pf-mini i { position: static; height: auto; grid-column: 1 / -1; background: #fff; }
+.pf-mosaico .pf-mini em { display: none; } .pf-mosaico .pf-mini u, .pf-mosaico .pf-mini u + u { width: auto; height: auto; background: #fff; } .pf-mosaico .pf-mini u + u { background: #B5482A; }
 .pf-leve .pf-mini { background: #fff; border-radius: 18px; color: #1F2328; justify-items: center; }
 .pf-leve .pf-mini i { inset: 10px 26% auto; height: 34px; border-radius: 10px; background: #d9dde2; }
 .pf-leve .pf-mini em { font: 500 24px "Fraunces", serif; } .pf-leve .pf-mini u { background: #E1E5EA; border-radius: 99px; }
 .pf-grafite .pf-mini { background: #474C53; color: #F4F4F2; border: 1px solid #6A7078; }
 .pf-grafite .pf-mini i { inset: 10px 10px auto; height: 34px; border: 1px solid #8a9098; background: #5c6168; }
 .pf-grafite .pf-mini em { font: 700 24px "Space Grotesk", sans-serif; letter-spacing: -.03em; } .pf-grafite .pf-mini u { background: #6A7078; }
-.perfis-lista a { display: grid; gap: 4px; padding: 12px 8px; border-radius: 0; background: var(--fundo2); border: 1px solid var(--linha); text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
-.perfis-lista a:hover { border-color: #9A9A9A; transform: translateY(-2px); }
+.perfis-lista a { display: grid; gap: 4px; padding: 12px 10px; border-radius: 0; background: var(--fundo2); border: 1px solid var(--linha); text-decoration: none; transition: border-color .2s ease; }
+.perfis-lista a:hover { border-color: var(--verde); }
 .perfis-lista b { font-size: 15px; }
 .perfis-lista span { font-size: 12.5px; color: var(--texto2); line-height: 1.4; }
-/* entrada discreta do painel de controle: um tracinho cortando a palavra */
+
+/* para quem é */
+.publicos { display: grid; gap: 10px; margin-top: 14px; }
+.publico { padding: 18px; border-radius: 0; background: var(--fundo2); border: 1px solid var(--linha); border-left: 3px solid var(--verde); }
+.publico h3 { font-size: 18px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.publico p { margin: 0; color: var(--texto2); font-size: 14.5px; }
+.publico.breve { border-style: dashed; border-left: 1px dashed var(--linha); background: transparent; }
+.publico.breve h3, .publico.breve p { color: #9A9A9A; }
+.cadeado { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 0; border: 1px solid var(--verde); color: var(--verde); }
+.em-breve { padding: 1px 8px; border-radius: 0; background: rgba(198, 244, 50, .1); border: 1px solid var(--verde); color: var(--verde); font-size: 12px; font-weight: 700; }
+
+/* como funciona: três passos numerados */
+.linha-tempo { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 0; counter-reset: passo; border-top: 1px solid var(--linha); }
+.linha-tempo li { position: relative; counter-increment: passo; display: grid; grid-template-columns: 64px 1fr; column-gap: 14px; row-gap: 2px; padding: 18px 0; border-bottom: 1px solid var(--linha); }
+.linha-tempo li::before { content: counter(passo, decimal-leading-zero); grid-row: 1 / span 3; font-family: var(--condensada); font-weight: 700; font-size: 44px; line-height: 1; color: var(--verde); }
+.linha-tempo .passo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+.linha-tempo b { font-weight: 700; font-size: 17px; }
+.linha-tempo span { color: var(--texto2); font-size: 14.5px; }
+.assistir { display: flex; align-items: center; gap: 16px; margin-top: 24px; padding: 16px 18px; border: 1px solid var(--linha); background: var(--fundo2); color: var(--texto); text-decoration: none; transition: border-color .2s ease; }
+.assistir:hover { border-color: var(--verde); }
+.assistir .play { width: 48px; height: 48px; border: 0; border-radius: 0; background: var(--verde); position: relative; }
+.assistir .play::after { content: ""; position: absolute; left: 19px; top: 15px; border-style: solid; border-width: 9px 0 9px 14px; border-color: transparent transparent transparent #000000; }
+.assistir b { display: block; font-size: 16px; }
+.assistir small { display: block; margin-top: 2px; color: var(--texto2); font-size: 14px; line-height: 1.45; }
+
+/* chamada final */
+.final { padding-bottom: 40px; }
+.final h2 { font-size: 40px; }
+.final p { color: var(--texto2); margin: 8px 0 20px; }
+
+/* rodapé: entrada discreta do painel de controle, um tracinho */
 .rodape .feito { justify-self: center; margin: 8px 0 0; font-size: 13px; opacity: 1; max-width: 34ch; line-height: 1.5; }
 .tracinho { display: block; width: 32px; height: 16px; margin: 14px auto 0; position: relative; }
 .tracinho::after { content: ""; position: absolute; left: 7px; right: 7px; bottom: 4px; height: 1px; background: #9A9A9A; opacity: .35; transition: opacity .2s ease; }
 .tracinho:hover::after, .tracinho:focus-visible::after { opacity: .9; }
-.linha-tempo { list-style: none; margin: 16px 0 0; padding: 0 0 0 22px; position: relative; }
-.linha-tempo::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 2px; background: var(--linha); }
-.linha-tempo li { position: relative; padding: 0 0 20px; display: grid; gap: 2px; }
-.linha-tempo li:last-child { padding-bottom: 0; }
-.linha-tempo li::before { content: ""; position: absolute; left: -22px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--fundo); border: 2px solid #707070; }
-.linha-tempo .passo { margin: 0; font-size: 12.5px; color: var(--texto2); }
-.linha-tempo b { font-weight: 600; }
-.linha-tempo span { color: var(--texto2); font-size: 14.5px; }
-.publicos { display: grid; gap: 10px; margin-top: 14px; }
-.publico { padding: 16px; border-radius: 0; background: var(--fundo2); border: 1px solid var(--linha); }
-.publico h3 { font-size: 17px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.publico p { margin: 0; color: var(--texto2); font-size: 14.5px; }
-.publico.breve { border-style: dashed; background: transparent; }
-.publico.breve h3, .publico.breve p { color: #9A9A9A; }
-.cadeado { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 0; border: 1px solid #238636; color: #3FB950; }
-.em-breve { padding: 1px 8px; border-radius: 0; background: rgba(46, 160, 67, .12); border: 1px solid #238636; color: #3FB950; font-size: 12px; font-weight: 600; }
-.final { text-align: center; padding-bottom: 36px; }
-.final p { color: var(--texto2); margin: 8px 0 18px; }
-.bloco.final p { text-align: center; text-align-last: auto; }
-/* caminhos para a apresentação: botão na abertura e atalho no Como funciona */
-.play { flex: none; width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent currentColor; }
-.botao-assistir { gap: 10px; }
-/* painel administrativo: entrada das academias (versão 27) */
-.topo-acoes { display: flex; gap: 8px; align-items: center; }
-.admin-longo { display: none; }
-@media (min-width: 560px) { .admin-longo { display: inline; } .admin-curto { display: none; } }
-.botao-admin-grande { flex-direction: column; gap: 0; line-height: 1.2; padding-top: 6px; padding-bottom: 6px; }
-.botao-admin-grande small { font-size: 12.5px; font-weight: 500; color: var(--texto2); }
-@media (min-width: 1000px) { .heroi .acoes { grid-template-columns: repeat(3, auto); } }
-.assistir { display: flex; align-items: center; gap: 16px; margin-top: 26px; padding: 16px 18px; border: 1px solid var(--linha); background: var(--fundo2); color: var(--texto); text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
-.assistir:hover { border-color: #F5F5F5; transform: translateY(-2px); }
-.assistir .play { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F5F5F5; position: relative; }
-.assistir .play::after { content: ""; position: absolute; left: 17px; top: 13px; border-style: solid; border-width: 9px 0 9px 14px; border-color: transparent transparent transparent #000000; }
-.assistir b { display: block; font-size: 16px; }
-.assistir small { display: block; margin-top: 2px; color: var(--texto2); font-size: 14px; line-height: 1.45; }
-/* responsivo: celular primeiro; no computador, em colunas */
+
+/* responsivo: celular primeiro; tablet e computador em colunas */
 @media (min-width: 700px) {
   .app { max-width: 760px; }
-  .demos { grid-template-columns: 1fr 1fr; gap: 20px; }
-  .perfis-lista { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .demos { grid-template-columns: 1fr 1fr; }
+  .demos .demo:first-child { grid-column: 1 / -1; min-height: 420px; }
+  .perfis-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .perfis-lista a:last-child:nth-child(odd) { grid-column: auto; }
   .publicos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 1000px) {
   .app { max-width: none; padding-bottom: 0; }
-  .heroi { padding-top: 96px; padding-bottom: 88px; }
-  .heroi > * { max-width: 760px; }
-  .marca-grande { font-size: 88px; }
-  .heroi h1 { font-size: 48px; }
-  .bloco { padding-top: 72px; padding-bottom: 72px; }
-  .bloco > h2, .bloco > .sub { text-align: center; }
-  .demos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
-  .demo-foto { height: 220px; }
-  .perfis { margin-top: 48px; }
+  .topo-nav { display: flex; gap: 26px; margin-left: auto; margin-right: 18px; }
+  .heroi { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 64px; align-items: center; padding-top: 72px; padding-bottom: 80px; }
+  .heroi > * { max-width: none; }
+  .heroi-texto { max-width: 720px; }
+  .marca-grande { font-size: 104px; text-shadow: 6px 6px 0 var(--verde); }
+  .heroi h1 { font-size: 64px; }
+  .heroi .acoes { grid-template-columns: auto auto; justify-content: start; }
+  .vitrine { display: block; position: relative; width: 324px; }
+  .tela { position: relative; width: 324px; height: 656px; padding: 12px; background: #111; box-shadow: inset 0 0 0 1px #333, 12px 12px 0 var(--verde); }
+  .tela::before { content: ""; position: absolute; top: 20px; left: 50%; z-index: 2; width: 64px; height: 6px; transform: translateX(-50%); background: #000; }
+  .tela-janela { width: 300px; height: 632px; overflow: hidden; background: #000; }
+  .tela iframe { width: 390px; height: 822px; border: 0; transform: scale(.7693); transform-origin: 0 0; pointer-events: none; }
+  .selo { display: none; position: absolute; left: -240px; bottom: 120px; z-index: 3; width: 220px; padding: 14px 16px; background: #000; border: 1px solid #333; }
+  .selo b { display: block; font-family: var(--condensada); font-weight: 600; font-size: 20px; line-height: 1.1; }
+  .selo span { display: block; margin-top: 4px; color: var(--texto2); font-size: 13px; line-height: 1.4; }
+  .selo i { display: block; width: 28px; height: 6px; margin-bottom: 10px; background: var(--verde); }
+  @media (min-width: 1400px) { .selo { display: block; } }
+  .vitrine-nota { margin: 20px 0 0; color: var(--texto2); font-size: 13px; text-align: center; }
+  .bloco { padding-top: 80px; padding-bottom: 80px; }
+  .bloco h2 { font-size: 48px; }
+  .bloco > .sub { max-width: 70ch; }
+  .demos { grid-template-columns: 1.55fr 1fr; grid-template-rows: 300px 300px; gap: 16px; margin-top: 28px; }
+  .demos .demo:first-child { grid-column: 1; grid-row: 1 / span 2; min-height: 0; padding: 32px; }
+  .demos .demo { min-height: 0; }
+  .demos .demo:first-child .demo-nome { font-size: 52px; }
+  .demos .demo:not(:first-child) p { display: none; }
+  .perfis { margin-top: 56px; }
   .pf-mini { height: 120px; }
-  .linha-tempo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; padding: 28px 0 0; margin: 16px 0 0; }
-  .linha-tempo::before { left: 0; right: 0; top: 6px; bottom: auto; width: auto; height: 2px; }
-  .linha-tempo li { padding: 0; }
-  .linha-tempo li::before { left: 0; top: -28px; }
-  .final > *, .final p { max-width: 720px; margin-left: auto; margin-right: auto; }
-  .final .botao.grande { width: 100%; }
+  .perfis-lista { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .linha-tempo { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0; gap: 0; }
+  .linha-tempo li { grid-template-columns: 1fr; padding: 24px 28px 28px 0; border-bottom: 0; border-top: 2px solid var(--linha); }
+  .linha-tempo li + li { padding-left: 28px; border-left: 1px solid var(--linha); }
+  .linha-tempo li::before { grid-row: auto; font-size: 72px; margin-bottom: 12px; }
+  .final { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; align-items: end; }
+  .final h2 { font-size: 72px; grid-column: 1; }
+  .final p { grid-column: 1; margin-bottom: 0; }
+  .final .botao.grande { grid-column: 2; grid-row: 1 / span 2; width: auto; padding: 0 36px; min-height: 60px; font-size: 18px; }
 }
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <div class="app">
   <header class="topo">
     <a class="logo" href="#inicio" aria-label="Spott">spott<i class="ponto" aria-hidden="true"></i></a>
+    <nav class="topo-nav" aria-label="Seções"><a href="#demos">Exemplos</a><a href="#perfis">Perfis</a><a href="#publico">Para quem é</a><a href="#como">Como funciona</a></nav>
     <div class="topo-acoes"><a class="botao pequeno contorno botao-admin" href="admin/" aria-label="Painel administrativo"><span class="admin-longo">Painel administrativo</span><span class="admin-curto">Painel</span></a>
     <a class="botao pequeno principal" href="#demos">Ver exemplos</a></div>
   </header>
 
-  <main>
+  <main id="conteudo">
     <section class="heroi" id="inicio">
-      <p class="marca-grande" aria-hidden="true">spott<i class="ponto"></i></p>
-      <h1>A página da sua academia, <em>pronta para o celular.</em></h1>
-      <p class="texto">O Spott cria uma página só da sua academia, com tudo o que o aluno quer saber antes de começar: unidades, horário de treino, aulas, planos e aula experimental pelo WhatsApp. Basta um link na bio do Instagram.</p>
-      <div class="acoes">
-        <a class="botao principal grande" href="#demos">Ver as academias de exemplo</a>
-        <a class="botao contorno grande botao-assistir" href="apresentacao.html"><span class="play" aria-hidden="true"></span>Assistir à apresentação</a>
-        <a class="botao contorno grande botao-admin-grande" href="admin/">Painel administrativo<small>Para academias que já usam o Spott</small></a>
+      <div class="heroi-texto">
+        <p class="marca-grande" aria-hidden="true">spott<i class="ponto"></i></p>
+        <h1>A página da sua academia, pronta para o celular</h1>
+        <p class="texto">O Spott cria uma página só da sua academia, com tudo o que o aluno quer saber antes de começar: unidades, horário de treino, aulas, planos e aula experimental pelo WhatsApp. Basta um link na bio do Instagram</p>
+        <div class="acoes">
+          <a class="botao principal grande" href="#demos">Ver as academias de exemplo</a>
+          <a class="botao contorno grande botao-assistir" href="apresentacao.html"><span class="play" aria-hidden="true"></span>Assistir à apresentação</a>
+        </div>
       </div>
+      <figure class="vitrine" aria-label="Página da Vértice Academia aberta num celular">
+        <div class="tela"><div class="tela-janela" data-vitrine="vertice/"></div></div>
+        <div class="selo"><i></i><b>Aula experimental</b><span>O aluno escolhe a unidade e a conversa abre no WhatsApp dela</span></div>
+        <figcaption class="vitrine-nota">Vértice Academia | página de exemplo funcionando</figcaption>
+      </figure>
     </section>
+
+
 
     <section class="bloco" id="demos">
       <h2>Veja como ficaria a sua academia no Spott</h2>
-      <p class="sub">Três academias fictícias, criadas para mostrar o resultado. Feitas para o celular, e também prontas para tablet e computador.</p>
+      <p class="sub">Três academias fictícias, criadas para mostrar o resultado. Feitas para o celular, e também prontas para tablet e computador</p>
       <div class="demos">
+        <a class="demo" href="vertice/" style="--c:#0A7C89" data-logo="img/vertice/logo.jpg">
+          <span class="demo-foto"><img src="img/vertice/maquinas.jpg" alt="" loading="lazy" width="1152" height="864"></span>
+          <span class="sigla com-logo"><img src="img/vertice/emblema.jpg" alt=""></span>
+          <b class="demo-nome">Vértice Academia</b>
+          <span class="demo-slogan">Superando limites</span>
+          <p>Uma unidade de alto rendimento, com musculação, funcional, spinning, yoga, planos e promoção | Perfil Pôster</p>
+          <span class="ir">Abrir a página <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
         <a class="demo" href="forja/" style="--c:#B5482A" data-logo="img/forja/logo.jpg">
           <span class="demo-foto"><img src="img/forja/musculacao.jpg" alt="" loading="lazy" width="1152" height="864"></span>
           <span class="sigla com-logo"><img src="img/forja/emblema.jpg" alt=""></span>
           <b class="demo-nome">Forja Academia</b>
-          <span class="demo-slogan">Onde a força toma forma.</span>
-          <p>Rede com 5 unidades, uma só para mulheres e uma premium. Horário de treino, aulas coletivas, planos e WhatsApp de cada unidade. Perfil Clássico.</p>
+          <span class="demo-slogan">Onde a força toma forma</span>
+          <p>Rede com 5 unidades, uma só para mulheres e uma premium. Horário de treino, aulas coletivas, planos e WhatsApp de cada unidade | Perfil Clássico</p>
           <span class="ir">Abrir a página <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
         <a class="demo" href="ritmo/" style="--c:#2D6CB5" data-logo="img/ritmo/logo.jpg">
           <span class="demo-foto"><img src="img/ritmo/funcional.jpg" alt="" loading="lazy" width="1152" height="864"></span>
           <span class="sigla com-logo"><img src="img/ritmo/emblema.jpg" alt=""></span>
           <b class="demo-nome">Ritmo Funcional</b>
-          <span class="demo-slogan">Treino em grupo, resultado de verdade.</span>
-          <p>Estúdio com musculação, funcional, pilates e HIIT, com horário de treino e grade de aulas. Perfil Leve.</p>
-          <span class="ir">Abrir a página <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
-        <a class="demo" href="vertice/" style="--c:#0A7C89" data-logo="img/vertice/logo.jpg">
-          <span class="demo-foto"><img src="img/vertice/maquinas.jpg" alt="" loading="lazy" width="1152" height="864"></span>
-          <span class="sigla com-logo"><img src="img/vertice/emblema.jpg" alt=""></span>
-          <b class="demo-nome">Vértice Academia</b>
-          <span class="demo-slogan">Superando limites.</span>
-          <p>Uma unidade de alto rendimento, com musculação, funcional, spinning, yoga, planos e promoção. Perfil Impacto.</p>
+          <span class="demo-slogan">Treino em grupo, resultado de verdade</span>
+          <p>Estúdio com musculação, funcional, pilates e HIIT, com horário de treino e grade de aulas | Perfil Leve</p>
           <span class="ir">Abrir a página <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </div>
-      <div class="perfis">
-        <p class="perfis-titulo">Quatro perfis para escolher</p>
-        <p class="perfis-texto">Cada academia escolhe o visual da sua página. Os dados são os mesmos, e dá para trocar quando quiser. Toque para ver a Forja em cada um.</p>
+      <div class="perfis" id="perfis">
+        <p class="perfis-titulo">Cinco perfis para escolher</p>
+        <p class="perfis-texto">Cada academia escolhe o visual da sua página. Os dados são os mesmos, e dá para trocar quando quiser. Toque para ver a Forja em cada um</p>
         <div class="perfis-lista">
-          <a href="forja/?perfil=classico" class="pf pf-classico"><span class="pf-mini" aria-hidden="true"><i></i><em>Aa</em><u></u><u></u></span><b>Clássico</b><span>Escuro, nas cores da academia, com a foto ao fundo.</span></a>
-          <a href="forja/?perfil=impacto" class="pf pf-impacto"><span class="pf-mini" aria-hidden="true"><i></i><em>AA</em><u></u><u></u></span><b>Impacto</b><span>Foto em tela cheia, letras altas e modalidades em lista.</span></a>
-          <a href="forja/?perfil=leve" class="pf pf-leve"><span class="pf-mini" aria-hidden="true"><i></i><em>Aa</em><u></u><u></u></span><b>Leve</b><span>Branco, títulos com serifa e tudo arredondado.</span></a>
-          <a href="forja/?perfil=grafite" class="pf pf-grafite"><span class="pf-mini" aria-hidden="true"><i></i><em>Aa</em><u></u><u></u></span><b>Grafite</b><span>Cinza, outra fonte, cantos retos e foto emoldurada.</span></a>
+          <a href="forja/?perfil=classico" class="pf pf-classico"><span class="pf-mini" aria-hidden="true"><i></i><em>Aa</em><u></u><u></u></span><b>Clássico</b><span>Escuro, nas cores da academia, com a foto ao fundo</span></a>
+                    <a href="forja/?perfil=leve" class="pf pf-leve"><span class="pf-mini" aria-hidden="true"><i></i><em>Aa</em><u></u><u></u></span><b>Leve</b><span>Branco, títulos com serifa e tudo arredondado</span></a>
+          <a href="forja/?perfil=grafite" class="pf pf-grafite"><span class="pf-mini" aria-hidden="true"><i></i><em>Aa</em><u></u><u></u></span><b>Grafite</b><span>Cinza, outra fonte, cantos retos e foto emoldurada</span></a>
+          <a href="forja/?perfil=poster" class="pf pf-poster"><span class="pf-mini" aria-hidden="true"><i></i><em>AA</em><u></u><u></u></span><b>Pôster</b><span>Na cor da academia, foto em duas cores e letras altas</span></a>
+          <a href="forja/?perfil=mosaico" class="pf pf-mosaico"><span class="pf-mini" aria-hidden="true"><i></i><em>Aa</em><u></u><u></u></span><b>Mosaico</b><span>Claro, em quadros de tamanhos diferentes, cantos retos</span></a>
         </div>
       </div>
     </section>
 
-    <section class="bloco">
+    <section class="bloco" id="publico">
       <h2>Para quem é</h2>
       <div class="publicos">
-        <article class="publico"><h3>Academias e redes</h3><p>Todas as unidades em uma página, cada uma com endereço, horário, planos e WhatsApp.</p></article>
-        <article class="publico"><h3>Estúdios</h3><p>Funcional, pilates, lutas e dança, com a grade de aulas sempre à mão.</p></article>
+        <article class="publico"><h3>Academias e redes</h3><p>Todas as unidades em uma página, cada uma com endereço, horário, planos e WhatsApp</p></article>
+        <article class="publico"><h3>Estúdios</h3><p>Funcional, pilates, lutas e dança, com a grade de aulas sempre à mão</p></article>
         <article class="publico breve" aria-label="Personal trainers, em breve">
           <h3><span class="cadeado" id="ic-cadeado"></span>Personal trainers <span class="em-breve">Em breve</span></h3>
-          <p>A página do personal: especialidades, horários, onde atende e agendamento pelo WhatsApp.</p>
+          <p>A página do personal: especialidades, horários, onde atende e agendamento pelo WhatsApp</p>
         </article>
       </div>
     </section>
 
-    <section class="bloco">
+    <section class="bloco" id="como">
       <h2>Como funciona</h2>
       <ol class="linha-tempo">
-        <li><p class="passo">Passo 1</p><b>Você conta como é a academia</b><span>Unidades, horários, planos, aulas e fotos.</span></li>
-        <li><p class="passo">Passo 2</p><b>O Spott monta a página</b><span>Com o nome e as cores da sua academia, pronta para o celular.</span></li>
-        <li><p class="passo">Passo 3</p><b>O link vai para a bio do Instagram</b><span>Quem chega pelo Instagram encontra tudo e chama a unidade certa no WhatsApp.</span></li>
+        <li><p class="passo">Passo 1</p><b>Você conta como é a academia</b><span>Unidades, horários, planos, aulas e fotos</span></li>
+        <li><p class="passo">Passo 2</p><b>O Spott monta a página</b><span>Com o nome e as cores da sua academia, pronta para o celular</span></li>
+        <li><p class="passo">Passo 3</p><b>O link vai para a bio do Instagram</b><span>Quem chega pelo Instagram encontra tudo e chama a unidade certa no WhatsApp</span></li>
       </ol>
       <a class="assistir" href="apresentacao.html">
         <span class="play" aria-hidden="true"></span>
-        <span><b>Assista à apresentação completa</b><small>As 6 etapas do cadastro e os 4 perfis de página, com a Vértice Academia. Dá para ver em tela cheia.</small></span>
+        <span><b>Assista à apresentação completa</b><small>As 6 etapas do cadastro e os 5 perfis de página, com a Vértice Academia. Dá para ver em tela cheia</small></span>
       </a>
     </section>
 
     <section class="bloco final">
       <h2>Quer ver a sua academia aqui?</h2>
-      <p>Montamos uma demonstração com a cara da sua academia, sem compromisso.</p>
+      <p>Montamos uma demonstração com a cara da sua academia, sem compromisso</p>
       <button class="botao principal grande" type="button" data-acao="contato">Falar com o Spott</button>
     </section>
   </main>
 
   <footer class="rodape">
     <a class="logo" href="#inicio">spott<i class="ponto" aria-hidden="true"></i></a>
-    <p class="feito">Forja Academia, Ritmo Funcional e Vértice Academia são academias fictícias, criadas para demonstração.</p>
+    <p class="feito">Forja Academia, Ritmo Funcional e Vértice Academia são academias fictícias, criadas para demonstração</p>
     <a class="tracinho" href="painel/" aria-label="Área restrita"></a>
   </footer>
 </div>
@@ -268,6 +333,23 @@ const CONTATO_SPOTT = "";
     $("#folha").hidden = false; document.body.classList.add("travado"); $(".folha-x").focus();
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") fechar(); });
+
+  /* vitrine: só no computador carrega a página de exemplo dentro do celular desenhado */
+  const janela = document.querySelector("[data-vitrine]");
+  const telaGrande = matchMedia("(min-width: 1000px)");
+  const montar = () => {
+    if (!telaGrande.matches || janela.firstChild) return;
+    const f = document.createElement("iframe");
+    f.src = janela.dataset.vitrine; f.title = "Página da Vértice Academia"; f.loading = "lazy"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true"); f.setAttribute("inert", "");
+    janela.appendChild(f);
+  };
+  montar(); telaGrande.addEventListener("change", montar);
+
+  /* o nome grande da abertura já é a marca: o do topo aparece quando ele sai da tela */
+  const topo = $(".topo"), marca = $(".marca-grande");
+  if ("IntersectionObserver" in window && marca) {
+    new IntersectionObserver(([e]) => topo.classList.toggle("sem-logo", e.isIntersecting), { rootMargin: "-60px 0px 0px 0px" }).observe(marca);
+  }
 })();
 </script>
 <!-- deixa as logos completas prontas para a transição -->
