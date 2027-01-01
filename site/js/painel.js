@@ -860,7 +860,7 @@
       '<fieldset id="sec-eventos"><legend>Eventos</legend><label class="p-check"><input type="checkbox" id="e-ev-mostrar"' + (ev.mostrar ? " checked" : "") + "> Mostrar a seção de eventos e o aviso no topo</label>" +
         '<div id="e-eventos">' + (ev.lista || []).slice().sort((x, y) => dataDoEvento(x).localeCompare(dataDoEvento(y))).map((x) => linhaEvento(x)).join("") +
         '</div><p class="p-dica" id="e-ev-vazio"' + ((ev.lista || []).length ? " hidden" : "") + '>Nenhum evento cadastrado.</p><button type="button" class="botao contorno" id="e-ev-novo">Novo evento</button></fieldset>' +
-      blocoExtras(A.extras) +
+      blocoExtras(A.extras || (SPOTT.academias && SPOTT.academias[id] && SPOTT.academias[id].extras)) +
       '<fieldset id="sec-avancado"><legend>Grade de aulas, depoimentos e perguntas (avançado)</legend>' +
         '<div class="p-trava" id="e-trava"><p>Editor avançado bloqueado. Para abrir, confirme a sua senha.</p>' +
           '<div class="p-trava-linha"><input type="password" id="e-senha-trava" autocomplete="current-password" aria-label="Sua senha"><button type="button" class="botao contorno" id="e-destravar">Desbloquear</button></div>' +

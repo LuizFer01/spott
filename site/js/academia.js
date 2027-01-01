@@ -314,11 +314,12 @@ SPOTT.montar = function () {
       '<button type="button" role="tab" data-dia="' + d + '" aria-selected="' + (d === diaEscolhido) + '" class="' + (g[d] ? "" : "vazio") + (d === hoje ? " hoje" : "") + '">' +
       DIAS[d] + (d === hoje ? "<small>hoje</small>" : "") + "</button>").join("");
     // turmas por público e nível (opcional): etiquetas na aula e filtro acima da grade
-    const TURMAS = (A.extras && A.extras.turmas && A.extras.turmas.ligado && A.extras.turmas.lista) || [];
+    const EXT = A.extras || (SPOTT.academias && SPOTT.academias[id] && SPOTT.academias[id].extras) || {};
+    const TURMAS = (EXT.turmas && EXT.turmas.ligado && EXT.turmas.lista) || [];
     const turma = (nome) => TURMAS.find((t) => String(t.aula || "").toLowerCase() === String(nome).toLowerCase());
     const etiquetas = (nome) => { const t = turma(nome); return t ? [t.publico, t.nivel].filter(Boolean) : []; };
     const todasEtiq = Array.from(new Set(Object.values(g).flat().flatMap(([, nome]) => etiquetas(nome))));
-    const comFiltro = A.extras && A.extras.turmas && A.extras.turmas.filtro && todasEtiq.length > 0;
+    const comFiltro = !!(EXT.turmas && EXT.turmas.filtro) && todasEtiq.length > 0;
     if (!todasEtiq.includes(filtroAula)) filtroAula = "";
     const filtroEl = $("#filtro-aulas");
     if (comFiltro) {
@@ -500,7 +501,8 @@ SPOTT.montar = function () {
   /* ---------- recursos extras (versão 29): cada um liga ou desliga no painel ---------- */
   // professores, primeira aula, comodidades e benefícios, nota no Google, números, diária,
   // lotação por horário e turmas por público e nível (com filtro na grade de aulas)
-  const EX = A.extras || {};
+  // academias de exemplo ainda sem extras salvos no banco usam os extras de exemplo
+  const EX = A.extras || (SPOTT.academias && SPOTT.academias[id] && SPOTT.academias[id].extras) || {};
   const ligado = (k) => !!(EX[k] && EX[k].ligado);
   const exemplo = SPOTT.demo ? '<span class="ex-exemplo">exemplo</span>' : "";
   const secao = (idSec, titulo, sub, corpo, aviso) => '<section class="bloco extra" id="' + idSec + '"><h2>' + titulo + "</h2>" + (sub ? '<p class="sub">' + sub + "</p>" : "") + corpo +
