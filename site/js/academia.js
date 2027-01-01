@@ -24,17 +24,20 @@ SPOTT.montar = function () {
   let uni = A.unidades[0];
   let diaEscolhido = new Date().getDay();
 
-  /* ---------- perfil (visual) da página: clássico, impacto ou leve ---------- */
-  const PERFIS = { classico: "Clássico", impacto: "Impacto", leve: "Leve", grafite: "Grafite" };
+  /* ---------- perfil (visual) da página: clássico, leve, grafite, pôster ou mosaico ---------- */
+  const PERFIS = { classico: "Clássico", leve: "Leve", grafite: "Grafite", poster: "Pôster", mosaico: "Mosaico" };
+  const ANTIGOS = { impacto: "poster" }; // o Impacto saiu: quem tinha ele salvo passa para o Pôster
+  const qual = (p) => (PERFIS[p] ? p : ANTIGOS[p]);
   const pedido = new URLSearchParams(location.search).get("perfil");
-  const perfil = PERFIS[pedido] ? pedido : (PERFIS[A.perfil] ? A.perfil : "classico");
+  const perfil = qual(pedido) || qual(A.perfil) || "classico";
   document.documentElement.classList.add("perfil-" + perfil);
 
   /* ---------- cores e textos da academia ---------- */
   const raiz = document.documentElement.style;
   const fundos = {
     classico: [A.cores.fundo, A.cores.fundo2, A.cores.suave],
-    impacto: ["#09090B", "#141417", A.cores.suave],
+    poster: [A.cores.principal, "#0A0A0A", "#FFFFFF"],
+    mosaico: ["#E6E8EB", "#FFFFFF", "color-mix(in srgb, " + A.cores.principal + " 80%, #000)"],
     leve: ["#FFFFFF", "#FFFFFF", "color-mix(in srgb, " + A.cores.principal + " 78%, #000)"],
     grafite: ["#474C53", "#52575E", "color-mix(in srgb, " + A.cores.principal + " 22%, #fff)"]
   }[perfil];
@@ -629,7 +632,7 @@ SPOTT.montar = function () {
   }
   /* ---------- comportamentos próprios de cada perfil ---------- */
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (perfil === "impacto") {
+  if (perfil === "poster") {
     // nome entra palavra por palavra
     const h1 = $("#nome");
     h1.innerHTML = A.nome.split(" ").map((p, i) => '<span class="palavra" style="--i:' + i + '"><span>' + esc(p) + "</span></span>").join(" ");
@@ -645,14 +648,14 @@ SPOTT.montar = function () {
     $("#lista-planos").insertAdjacentHTML("afterend", '<p class="dica-arrastar" aria-hidden="true">Arraste para ver todos os planos</p>');
   }
   // faixa correndo com as modalidades, logo abaixo da abertura: o painel liga ou desliga
-  // (sem escolha salva, ela aparece só no perfil Impacto)
-  const comFaixa = typeof A.faixa === "boolean" ? A.faixa : perfil === "impacto";
+  // (sem escolha salva, ela aparece só no perfil Pôster)
+  const comFaixa = typeof A.faixa === "boolean" ? A.faixa : perfil === "poster";
   const todasMods = [...new Set(A.unidades.flatMap((u) => u.modalidades || []))].map((m) => SPOTT.modalidades[m]).filter(Boolean);
   if (comFaixa && todasMods.length) {
     const itens = todasMods.concat(todasMods.length < 6 ? todasMods : []).map((n) => "<span>" + esc(n) + "</span>").join("");
     $("#inicio").insertAdjacentHTML("afterend", '<div class="correr" aria-hidden="true"><div class="correr-trilho">' + itens + itens + "</div></div>");
   }
-  if ((perfil === "leve" || perfil === "grafite") && A.capa) {
+  if ((perfil === "leve" || perfil === "grafite" || perfil === "mosaico") && A.capa) {
     // a foto sai do fundo e vira um cartão (no Leve, abaixo do texto; no Grafite, emoldurada em cima)
     const legenda = ((A.estrutura || []).find((e) => e.imagem === A.capa) || {}).titulo || A.nome;
     $("#texto").insertAdjacentHTML("afterend", '<figure class="heroi-foto" data-legenda="' + esc(legenda) + '"><img src="' + BASE + "img/" + id + "/" + A.capa + '.jpg" alt="' + esc(A.nome) + '"></figure>');

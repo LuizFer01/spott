@@ -109,15 +109,16 @@
       '</div><div class="ap-etapa-vis">' + e.v + "</div></div>", 12]);
   });
 
-  // os 4 perfis: a mesma Vértice em cada visual (imagens tiradas da própria página)
+  // os 5 perfis: a mesma Vértice em cada visual (imagens tiradas da própria página)
   const PERFIS = [
     ["classico", "Clássico", "Escuro, nas cores da academia, com a foto ao fundo."],
-    ["impacto", "Impacto", "Foto em tela cheia, letras altas e modalidades em lista."],
     ["leve", "Leve", "Branco, títulos com serifa e tudo arredondado."],
     ["grafite", "Grafite", "Cinza, outra fonte, cantos retos e foto emoldurada."],
+    ["poster", "Pôster", "Na cor da academia, foto em duas cores e letras altas."],
+    ["mosaico", "Mosaico", "Claro, em quadros de tamanhos diferentes, cantos retos."],
   ];
   slides.push([
-    '<div class="ap-perfis-txt"><p class="ap-rotulo">Perfis de página</p><h1 class="ap-h ap-h-media">Quatro perfis, a mesma academia</h1>' +
+    '<div class="ap-perfis-txt"><p class="ap-rotulo">Perfis de página</p><h1 class="ap-h ap-h-media">Cinco perfis, a mesma academia</h1>' +
     '<p class="ap-p">A academia escolhe o visual da página. As informações são as mesmas, e dá para trocar de perfil quando quiser.</p></div>' +
     '<div class="ap-perfis">' + PERFIS.map((f, i) =>
       '<figure style="--i:' + i + '"><div class="ap-tel"><img src="' + BASE + "img/apresentacao/perfil-" + f[0] + '.jpg" alt="Vértice Academia no perfil ' + f[1] + '"></div>' +

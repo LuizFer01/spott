@@ -769,11 +769,11 @@
         campo("Slogan", "e-slogan", A.slogan) + area("Texto de apresentação", "e-texto", A.texto, 4) +
         '<div class="p-duas">' + campo("Cidade", "e-cidade", A.cidade) + campo("Instagram (sem @)", "e-instagram", A.instagram) + "</div></fieldset>" +
       '<fieldset id="sec-visual"><legend>Visual</legend><div class="p-duas">' +
-        escolha("Perfil da página", "e-perfil", A.perfil || "classico", [["classico", "Clássico (escuro)"], ["impacto", "Impacto (escuro intenso)"], ["leve", "Leve (branco)"], ["grafite", "Grafite (cinza)"]]) +
+        escolha("Perfil da página", "e-perfil", A.perfil === "impacto" ? "poster" : (A.perfil || "classico"), [["classico", "Clássico (escuro)"], ["leve", "Leve (branco)"], ["grafite", "Grafite (cinza)"], ["poster", "Pôster (na cor da academia)"], ["mosaico", "Mosaico (claro, em quadros)"]]) +
         escolha("Botão do canto superior", "e-botao", ["planos", "eventos", "rota"].includes(A.botaoTopo) ? A.botaoTopo : "planos", [["planos", "Ver planos"], ["eventos", "Eventos"], ["rota", "Ver rota"]]) + "</div>" +
         (function () {
-          // faixa correndo: o painel liga ou desliga; sem escolha salva, vale o padrão do perfil (só o Impacto)
-          const ligada = typeof A.faixa === "boolean" ? A.faixa : (A.perfil === "impacto");
+          // faixa correndo: o painel liga ou desliga; sem escolha salva, vale o padrão do perfil (só o Pôster)
+          const ligada = typeof A.faixa === "boolean" ? A.faixa : (A.perfil === "poster" || A.perfil === "impacto");
           const nomes = Array.from(new Set((A.unidades || []).flatMap((u) => u.modalidades || []))).map((m) => SPOTT.modalidades[m]).filter(Boolean);
           const itens = (nomes.length ? nomes : ["Musculação"]).map((n) => "<span>" + esc(n) + "</span>").join("");
           return '<div class="p-faixa"><label class="p-check"><input type="checkbox" id="e-faixa"' + (ligada ? " checked" : "") + "> Faixa correndo com as modalidades, logo abaixo da abertura</label>" +

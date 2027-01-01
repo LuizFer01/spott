@@ -32,7 +32,7 @@ SPOTT.academias = {
     slogan: "Onde a força toma forma.",
     logo: "emblema", // img/forja/emblema.jpg (quadradinho da marca)
     logoCompleta: "logo", // img/forja/logo.jpg (cartão de apresentação e transição)
-    perfil: "classico", // visual da página: "classico", "impacto", "leve" ou "grafite"
+    perfil: "classico", // visual da página: "classico", "leve", "grafite", "poster" ou "mosaico"
     botaoTopo: "planos", // botão do canto superior direito: "planos", "eventos" ou "rota"
     capa: "musculacao", // foto que aparece desfocada no fundo da abertura
     capaPosicao: "center 88%", // parte da foto que aparece (mostra os aparelhos, não o teto)
@@ -272,7 +272,7 @@ SPOTT.academias = {
     slogan: "Superando limites.",
     logo: "emblema",
     logoCompleta: "logo",
-    perfil: "impacto",
+    perfil: "poster",
     botaoTopo: "planos",
     capa: "maquinas",
     capaPosicao: "center 55%",
